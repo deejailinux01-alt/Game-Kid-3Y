@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FF9F43">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="สวนเด็กน้อย">
+<meta name="description" content="เกมการศึกษาแสนสนุกสำหรับเด็กอายุ 2-3 ขวบ สองภาษา ไทย / English: เรียนรู้สี เสียงสัตว์ นับเลข รูปทรง ผลไม้ จับคู่ภาพ ร่างกาย และระบายสี พร้อมเสียงพูด">
+<title>สวนสนุกเด็กน้อย — เกมการศึกษา อายุ 2-3 ขวบ</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+  :root{
+    --orange:#FF9F43; --orange-d:#F07B1D; --pink:#FF6B9D; --blue:#4EA8FF; --green:#51CF66;
+    --purple:#B197FC; --yellow:#FFD43B; --red:#FF6B6B; --ink:#3D3428; --bg:#FFF8E7; --card:#fff;
+    --radius:28px; --shadow:0 8px 0 rgba(61,52,40,.10), 0 18px 34px rgba(240,123,29,.16);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{touch-action:manipulation;}
+  body{
+    margin:0; font-family:"Baloo 2","Fredoka","TH Sarabun New","Sarabun","Segoe UI",system-ui,sans-serif;
+    background:linear-gradient(180deg,#FFF3D6 0%,#FFF8E7 45%,#EAF6FF 100%);
+    color:var(--ink); min-height:100dvh; overflow-x:hidden;
+    -webkit-font-smoothing:antialiased; user-select:none;
+  }
+  .bubbles{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;}
+  .bubbles span{position:absolute; bottom:-90px; border-radius:50%; opacity:.35; animation:rise linear infinite;}
+  @keyframes rise{to{transform:translateY(-115vh) rotate(40deg);}}
+  .wrap{position:relative; z-index:1; max-width:980px; margin:0 auto; padding:18px 16px 40px; padding-top:max(18px, env(safe-area-inset-top));}
+
+  header.top{display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; margin:6px 0 14px;}
+  .logo{font-size:64px; line-height:1; animation:bob 2.4s ease-in-out infinite; filter:drop-shadow(0 8px 12px rgba(240,123,29,.35));}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+  h1.title{margin:0; font-size:clamp(32px,7vw,52px); font-weight:800; letter-spacing:.5px;
+    background:linear-gradient(90deg,#F07B1D,#FF6B9D,#7C5CFF); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .subtitle{font-size:clamp(16px,4vw,20px); font-weight:700; color:#8A6D3B; margin:0;}
+  .age-badge{display:inline-flex; gap:8px; align-items:center; background:#fff; border:3px solid #FFE0B2;
+    padding:8px 18px; border-radius:999px; font-weight:800; font-size:16px; box-shadow:var(--shadow);}
+  .toolbar{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:14px 0 6px;}
+  .pill-btn{border:none; cursor:pointer; font-family:inherit; font-weight:800; font-size:17px; color:#fff;
+    background:linear-gradient(180deg,#FFB25E,#FF9F43); padding:13px 22px; border-radius:999px; box-shadow:0 5px 0 #D97706, var(--shadow);}
+  .pill-btn:active{transform:translateY(4px); box-shadow:0 1px 0 #D97706;}
+  .pill-btn.blue{background:linear-gradient(180deg,#74C0FC,#4EA8FF); box-shadow:0 5px 0 #1971C2, var(--shadow);}
+  .pill-btn.blue:active{box-shadow:0 1px 0 #1971C2;}
+  .pill-btn.green{background:linear-gradient(180deg,#69DB7C,#51CF66); box-shadow:0 5px 0 #2B8A3E, var(--shadow);}
+  .pill-btn.green:active{box-shadow:0 1px 0 #2B8A3E;}
+  .pill-btn.purple{background:linear-gradient(180deg,#9775FA,#845EF7); box-shadow:0 5px 0 #5F3DC4, var(--shadow);}
+  .pill-btn.purple:active{box-shadow:0 1px 0 #5F3DC4;}
+  .stars-box{font-size:19px; background:#fff; border:3px solid #FFE8A3; color:#B8860B; padding:10px 20px; border-radius:999px; font-weight:800;}
+  .hint-line{text-align:center; font-size:15px; color:#9A7B4F; font-weight:700; margin:8px 0 2px;}
+
+  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:18px;}
+  @media(min-width:720px){ .grid{grid-template-columns:repeat(4,1fr);} }
+  .game-card{border:none; cursor:pointer; font-family:inherit; background:var(--card); border-radius:var(--radius);
+    padding:22px 12px 18px; box-shadow:var(--shadow); display:flex; flex-direction:column; align-items:center; gap:8px;
+    transition:transform .12s; min-height:168px; justify-content:center;}
+  .game-card:active{transform:scale(.95);}
+  .game-card .icon{font-size:62px; line-height:1.1;}
+  .game-card .name{font-size:21px; font-weight:800; color:var(--ink);}
+  .game-card .skill{font-size:13px; font-weight:800; color:#fff; padding:4px 12px; border-radius:999px;}
+  .game-card.c1 .skill{background:var(--pink);} .game-card.c2 .skill{background:var(--blue);}
+  .game-card.c3 .skill{background:var(--orange);} .game-card.c4 .skill{background:var(--purple);}
+  .game-card.c5 .skill{background:var(--green);} .game-card.c6 .skill{background:#F06595;}
+  .game-card.c7 .skill{background:#3BC9DB;} .game-card.c8 .skill{background:#E8590C;}
+  .game-card:hover{transform:translateY(-3px) rotate(-1deg);}
+
+  footer.parent-note{margin-top:26px; background:rgba(255,255,255,.85); border:3px dashed #FFD8A8; border-radius:24px; padding:16px 20px; font-size:15px; line-height:1.65;}
+  footer.parent-note b{color:var(--orange-d);}
+
+  .hidden{display:none !important;}
+  .game-head{display:flex; align-items:center; gap:10px; margin-bottom:8px;}
+  .icon-btn{border:none; cursor:pointer; width:64px; height:64px; border-radius:50%; font-size:30px; background:#fff;
+    box-shadow:0 5px 0 #E9D8B4, var(--shadow); display:grid; place-items:center; flex:0 0 auto; font-family:inherit;}
+  .icon-btn:active{transform:translateY(4px);}
+  .icon-btn.lang-icon{font-size:16px; font-weight:800; color:#7048E8; border:3px solid #D0BFFF;}
+  .game-title{font-size:clamp(22px,5.2vw,36px); font-weight:800; flex:1; text-align:center; line-height:1.2;}
+  .progress{display:flex; justify-content:center; gap:8px; margin:10px 0 4px; min-height:18px;}
+  .progress i{width:16px; height:16px; border-radius:50%; background:#FFE3B3; border:2px solid #FFD08A; display:block;}
+  .progress i.on{background:var(--orange); border-color:var(--orange-d);}
+  .prompt{text-align:center; font-size:clamp(26px,7vw,42px); font-weight:800; line-height:1.35; margin:10px 8px 6px;}
+  .prompt-sub{text-align:center; font-size:clamp(16px,4.5vw,20px); font-weight:700; color:#8A6D3B; margin:0 10px 14px;}
+  .choices{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; padding:6px 2px 20px;}
+  .choice{border:5px solid transparent; cursor:pointer; background:#fff; border-radius:32px; box-shadow:var(--shadow);
+    width:clamp(92px,27.5vw,168px); height:clamp(92px,27.5vw,168px); display:grid; place-items:center; font-size:clamp(52px,16vw,96px);
+    transition:transform .12s; font-family:inherit; padding:10px;}
+  .choice:active{transform:scale(.93);}
+  .choice.wrong{animation:wiggle .45s; border-color:#FFD3D3;}
+  .choice.correct{animation:pop .55s; border-color:var(--green); background:#EBFBEE;}
+  @keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(5deg)}}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.22) rotate(-3deg)}70%{transform:scale(1.08) rotate(3deg)}100%{transform:scale(1)}}
+  .color-dot{width:78%; height:78%; border-radius:50%; box-shadow:inset 0 -10px 0 rgba(0,0,0,.13), 0 8px 16px rgba(0,0,0,.18);}
+  .shape-svg{width:82%; height:82%; filter:drop-shadow(0 8px 10px rgba(0,0,0,.18));}
+  .label-under{font-size:clamp(18px,5vw,24px); font-weight:800;}
+  .choice-col{display:flex; flex-direction:column; align-items:center; gap:8px;}
+
+  .count-area{display:flex; flex-wrap:wrap; justify-content:center; gap:14px; max-width:560px; margin:6px auto 14px; padding:10px;}
+  .count-item{position:relative; border:none; background:transparent; cursor:pointer; font-size:clamp(58px,15vw,88px); line-height:1.2; padding:8px; font-family:inherit;}
+  .count-item.tapped{animation:pop .5s;}
+  .count-item .badge{position:absolute; top:-4px; right:-4px; width:42px; height:42px; border-radius:50%; background:var(--red); color:#fff;
+    font-size:24px; font-weight:800; display:grid; place-items:center; box-shadow:0 4px 0 rgba(0,0,0,.18); animation:badgeIn .3s;}
+  @keyframes badgeIn{from{transform:scale(0)}to{transform:scale(1)}}
+  .num-choice{font-size:clamp(52px,14vw,80px); font-weight:800; color:#fff; border-radius:32px;
+    width:clamp(96px,28vw,150px); height:clamp(96px,28vw,150px); border:none; cursor:pointer; box-shadow:0 7px 0 rgba(0,0,0,.22), var(--shadow); font-family:inherit;}
+  .num-choice:active{transform:scale(.93);}
+
+  .memory-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; max-width:520px; margin:12px auto 20px; padding:6px;}
+  .mem-card{aspect-ratio:1; border:none; cursor:pointer; border-radius:26px; background:linear-gradient(180deg,#B197FC,#9775FA);
+    box-shadow:0 6px 0 #7048E8, var(--shadow); font-size:clamp(48px,13vw,76px); display:grid; place-items:center; font-family:inherit; transition:transform .15s;}
+  .mem-card.open{background:#fff; box-shadow:0 6px 0 #E9D8B4; transform:scale(1.03);}
+  .mem-card.matched{background:#EBFBEE; box-shadow:0 6px 0 #8CE99A; animation:pop .5s;}
+  .mem-card:active{transform:scale(.94);}
+
+  .paint-wrap{max-width:640px; margin:10px auto 20px; background:#fff; border-radius:28px; padding:14px; box-shadow:var(--shadow);}
+  #paintCanvas{width:100%; height:380px; border-radius:20px; background:#FFFEF9; border:3px dashed #FFE0B2; touch-action:none; display:block;}
+  .palette{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin:14px 0 4px;}
+  .pal{width:62px; height:62px; border-radius:50%; border:5px solid #fff; cursor:pointer; box-shadow:0 4px 0 rgba(0,0,0,.18), 0 8px 14px rgba(0,0,0,.15); font-family:inherit;}
+  .pal.sel{border-color:var(--ink); transform:scale(1.18);}
+  .paint-tools{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:14px;}
+
+  .praise{position:fixed; inset:0; display:grid; place-items:center; z-index:50; pointer-events:none;}
+  .praise .bubble{background:#fff; border-radius:40px; padding:28px 40px; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,.25);
+    border:6px solid var(--yellow); animation:praiseIn .4s cubic-bezier(.2,1.6,.4,1); max-width:86vw;}
+  @keyframes praiseIn{from{transform:scale(.4); opacity:0}to{transform:scale(1); opacity:1}}
+  .praise .emoji{font-size:84px; line-height:1.1;}
+  .praise .text{font-size:clamp(28px,7vw,42px); font-weight:800; margin-top:6px;}
+  .burst-star{position:fixed; z-index:60; pointer-events:none; font-size:34px; animation:burst 1s ease-out forwards;}
+  @keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(220deg) scale(1.5); opacity:0;}}
+  .end-box{text-align:center; padding:20px 10px 30px;}
+  .end-box .trophy{font-size:110px; animation:bob 1.6s ease-in-out infinite;}
+  .end-actions{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:20px;}
+  .big-btn{border:none; cursor:pointer; font-family:inherit; font-weight:800; font-size:22px; color:#fff; border-radius:999px;
+    padding:18px 34px; background:linear-gradient(180deg,#FFB25E,#FF9F43); box-shadow:0 6px 0 #D97706, var(--shadow); min-height:68px;}
+  .big-btn:active{transform:translateY(4px);}
+  .big-btn.green{background:linear-gradient(180deg,#69DB7C,#51CF66); box-shadow:0 6px 0 #2B8A3E, var(--shadow);}
+
+  .modal-bg{position:fixed; inset:0; background:rgba(61,52,40,.55); z-index:80; display:grid; place-items:center; padding:18px;}
+  .modal{background:#fff; border-radius:30px; max-width:520px; width:100%; padding:26px 24px; box-shadow:0 24px 60px rgba(0,0,0,.3); max-height:88dvh; overflow:auto;}
+  .modal h2{margin:4px 0 12px; font-size:26px;}
+  .modal p,.modal li{font-size:16px; line-height:1.65;}
+  .modal .close-row{display:flex; justify-content:flex-end;}
+  .toggle-row{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 4px; border-bottom:2px dashed #FFE8C7; font-weight:700; font-size:17px;}
+  .switch{width:68px; height:38px; border-radius:999px; border:none; background:#CED4DA; position:relative; cursor:pointer; flex:0 0 auto;}
+  .switch::after{content:""; position:absolute; top:4px; left:4px; width:30px; height:30px; border-radius:50%; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.25); transition:left .18s;}
+  .switch.on{background:var(--green);}
+  .switch.on::after{left:34px;}
+  .danger-btn{border:none; cursor:pointer; font-family:inherit; font-weight:800; font-size:16px; color:#fff; background:#FA5252;
+    padding:12px 22px; border-radius:999px; box-shadow:0 4px 0 #C92A2A; margin-top:16px;}
+  .toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:#3D3428; color:#fff; font-weight:700; font-size:16px;
+    padding:13px 24px; border-radius:999px; z-index:90; box-shadow:0 12px 28px rgba(0,0,0,.3); max-width:90vw; text-align:center;}
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:.01ms !important; transition-duration:.01ms !important;} }
+</style>
+</head>
+<body>
+<div class="bubbles" aria-hidden="true" id="bubbles"></div>
+
+<div class="wrap">
+  <!-- ================= หน้าแรก ================= -->
+  <main id="homeView">
+    <header class="top">
+      <div class="logo" aria-hidden="true">🎠</div>
+      <h1 class="title" id="appTitle">สวนสนุกเด็กน้อย</h1>
+      <p class="subtitle" id="appSubtitle">เกมการศึกษาสำหรับหนูน้อยวัยเตาะแตะ</p>
+      <span class="age-badge" id="ageBadge">🧒 อายุ 2–3 ขวบ &nbsp;•&nbsp; แตะง่าย เสียงไทย ฟังและพูดตาม</span>
+      <div class="toolbar">
+        <span class="stars-box" id="starCount" aria-label="ดาวสะสม">⭐ ดาวของหนู: 0</span>
+        <button class="pill-btn purple" id="langBtn" type="button" aria-label="Switch language / เปลี่ยนภาษา">🇬🇧 English</button>
+        <button class="pill-btn blue" id="installBtn" type="button">📲 ติดตั้งแอป</button>
+        <button class="pill-btn green" id="parentBtn" type="button">⚙️ มุมผู้ปกครอง</button>
+      </div>
+      <p class="hint-line" id="hintLine">👆 แตะรูปเกมเพื่อเริ่มเล่น — มีเสียงพูดบอกทุกครั้ง ไม่ต้องอ่านหนังสือก็เล่นได้</p>
+    </header>
+
+    <section class="grid" id="gameGrid" aria-label="เลือกเกม">
+      <button class="game-card c1" data-game="colors" type="button"><span class="icon">🎨</span><span class="name">เรียนรู้สี</span><span class="skill">แยกสีสัน</span></button>
+      <button class="game-card c2" data-game="animals" type="button"><span class="icon">🐶</span><span class="name">เสียงสัตว์</span><span class="skill">ฟังและจำเสียง</span></button>
+      <button class="game-card c3" data-game="count" type="button"><span class="icon">🔢</span><span class="name">นับเลข 1–5</span><span class="skill">แตะนับทีละตัว</span></button>
+      <button class="game-card c4" data-game="shapes" type="button"><span class="icon">⭐</span><span class="name">รูปทรง</span><span class="skill">วงกลม • ดาว • หัวใจ</span></button>
+      <button class="game-card c5" data-game="fruits" type="button"><span class="icon">🍎</span><span class="name">ผลไม้รอบตัว</span><span class="skill">คำศัพท์รอบตัว</span></button>
+      <button class="game-card c6" data-game="memory" type="button"><span class="icon">🧠</span><span class="name">จับคู่ภาพ</span><span class="skill">ฝึกความจำ</span></button>
+      <button class="game-card c7" data-game="body" type="button"><span class="icon">👂</span><span class="name">ร่างกายหนู</span><span class="skill">ตา หู ปาก มือ</span></button>
+      <button class="game-card c8" data-game="paint" type="button"><span class="icon">🖌️</span><span class="name">ระบายสีนิ้ว</span><span class="skill">ฝึกกล้ามเนื้อมัดเล็ก</span></button>
+    </section>
+
+    <footer class="parent-note" id="parentNote"></footer>
+  </main>
+
+  <!-- ================= หน้าเกม ================= -->
+  <main id="gameView" class="hidden">
+    <div class="game-head">
+      <button class="icon-btn" id="backBtn" type="button" aria-label="กลับหน้าแรก">🏠</button>
+      <div class="game-title" id="gameTitle">เกม</div>
+      <button class="icon-btn lang-icon" id="langBtnGame" type="button" aria-label="Switch language / เปลี่ยนภาษา">EN</button>
+      <button class="icon-btn" id="speakBtn" type="button" aria-label="ฟังเสียงอีกครั้ง">🔊</button>
+    </div>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <div id="gameArea"></div>
+  </main>
+</div>
+
+<div id="overlayRoot"></div>
+
+<script>
+"use strict";
+/* ================= เครื่องมือพื้นฐาน ================= */
+const $ = (s, r=document) => r.querySelector(s);
+const shuffle = (a) => { const x=[...a]; for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [x[i],x[j]]=[x[j],x[i]];} return x; };
+const pick = (arr) => arr[Math.floor(Math.random()*arr.length)];
+const sample = (arr, n) => shuffle(arr).slice(0, n);
+const cap = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+
+/* ================= ภาษาไทย / English ================= */
+const L = {
+  th: {
+    speechLang:'th-TH',
+    docTitle:'สวนสนุกเด็กน้อย — เกมการศึกษา อายุ 2-3 ขวบ',
+    metaDesc:'เกมการศึกษาแสนสนุกสำหรับเด็กอายุ 2-3 ขวบ สองภาษา ไทย / English: เรียนรู้สี เสียงสัตว์ นับเลข รูปทรง ผลไม้ จับคู่ภาพ ร่างกาย และระบายสี พร้อมเสียงพูด',
+    appName:'สวนสนุกเด็กน้อย',
+    subtitle:'เกมการศึกษาสำหรับหนูน้อยวัยเตาะแตะ',
+    ageBadge:'🧒 อายุ 2–3 ขวบ  •  แตะง่าย  •  สองภาษา ไทย / English',
+    starsLabel:'ดาวของหนู',
+    switchTo:'🇬🇧 English',
+    install:'📲 ติดตั้งแอป',
+    parents:'⚙️ มุมผู้ปกครอง',
+    hint:'👆 แตะรูปเกมเพื่อเริ่มเล่น — มีเสียงพูดบอกทุกครั้ง ไม่ต้องอ่านหนังสือก็เล่นได้',
+    chooseGame:'เลือกเกม', back:'กลับหน้าแรก', hearAgain:'ฟังเสียงอีกครั้ง', game:'เกม', close:'ปิด',
+    parentNote:'<b>สำหรับผู้ปกครอง:</b> เกมชุดนี้ออกแบบตามพัฒนาการเด็ก 2–3 ขวบ — ปุ่มใหญ่ แตะง่าย ไม่มีเวลาเร่ง ไม่มีแพ้ มีเสียงพูด 2 ภาษา (ไทย / English) ชวนให้ฟังและพูดตาม ตอบผิดจะไม่ถูกลงโทษ แค่ชวนลองใหม่และบอกคำตอบให้เรียนรู้ สะสมดาวเพื่อเสริมแรงเชิงบวก เล่นร่วมกับลูกและชวนชี้สิ่งของจริงรอบตัวไปด้วย จะช่วยพัฒนาภาษาและการเรียนรู้ได้ดีที่สุดครับ 💛',
+    cards:{
+      colors:['เรียนรู้สี','แยกสีสัน'], animals:['เสียงสัตว์','ฟังและจำเสียง'],
+      count:['นับเลข 1–5','แตะนับทีละตัว'], shapes:['รูปทรง','วงกลม • ดาว • หัวใจ'],
+      fruits:['ผลไม้รอบตัว','คำศัพท์รอบตัว'], memory:['จับคู่ภาพ','ฝึกความจำ'],
+      body:['ร่างกายหนู','ตา หู ปาก มือ'], paint:['ระบายสีนิ้ว','ฝึกกล้ามเนื้อมัดเล็ก'],
+    },
+    games:{
+      colors:'🎨 เรียนรู้สี', animals:'🐶 เสียงสัตว์', count:'🔢 นับเลข 1–5', shapes:'⭐ รูปทรง',
+      fruits:'🍎 ผลไม้รอบตัว', memory:'🧠 จับคู่ภาพ', body:'👂 ร่างกายหนู', paint:'🖌️ ระบายสีนิ้ว',
+    },
+    praise:['เก่งมาก! 🎉','ยอดเยี่ยม! ⭐','ว้าว เก่งจัง! 🌟','ถูกต้องเลย! 💛','หนูเก่งที่สุด! 🎊'],
+    tryAgain:'ลองดูอีกครั้งนะ',
+    numWords:['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า','สิบ'],
+    langSwitched:'สวัสดีครับ เปลี่ยนเป็นภาษาไทยแล้ว',
+    voiceOn:'เปิดเสียงพูดแล้ว',
+    endTitle:'เก่งมากเลย! 🎉', endSub:'หนูเล่นจบแล้ว ได้ดาวเพิ่มเยอะเลย ⭐',
+    playAgain:'🔁 เล่นอีกครั้ง', backHome:'🏠 กลับหน้าแรก', endSpeak:'เก่งมากเลย เล่นจบแล้ว เยี่ยมที่สุด',
+    cardDown:'การ์ดคว่ำ',
+    parentsTitle:'⚙️ มุมผู้ปกครอง',
+    voiceLabel:'🔊 เสียงพูด (ไทย / English)',
+    musicLabel:'🎵 เสียงดนตรีประกอบ',
+    langRowLabel:'🌐 ภาษา / Language',
+    parentHow:'<b>วิธีเล่นร่วมกับลูก:</b> เปิดเสียงพูดไว้ แล้วชวนลูกพูดตามและชี้สิ่งของจริง เช่น สีของเสื้อผ้า เสียงสัตว์ในนิทาน จำนวนช้อนบนโต๊ะ รูปทรงจานขนม และอวัยวะบนใบหน้าของตัวเอง',
+    skillList:[['เรียนรู้สี','แยกแยะและเรียกชื่อสีพื้นฐาน'],['เสียงสัตว์','ฟัง จำ และเชื่อมเสียงกับสัตว์'],['นับเลข 1–5','แตะนับทีละตัว เข้าใจจำนวน'],['รูปทรง','วงกลม สี่เหลี่ยม สามเหลี่ยม ดาว หัวใจ'],['ผลไม้ / ร่างกาย','คำศัพท์รอบตัวในชีวิตประจำวัน'],['จับคู่ภาพ','ความจำและการสังเกต'],['ระบายสีนิ้ว','กล้ามเนื้อมัดเล็กและการเคลื่อนไหว']],
+    starsTotal:(n)=>'⭐ ดาวทั้งหมดของหนู: <b>'+n+'</b> ดวง (ไม่มีการลงโทษเมื่อตอบผิด)',
+    resetStars:'🗑️ รีเซ็ตดาวทั้งหมด', resetDone:'รีเซ็ตดาวเรียบร้อยแล้วครับ ⭐',
+    installTitle:'📲 ติดตั้งแอป “สวนเด็กน้อย”',
+    installIOS:'<p>บน iPhone/iPad: แตะปุ่ม <b>แชร์</b> <b>⬆️</b> แล้วเลือก <b>“เพิ่มลงหน้าจอโฮม”</b> (Add to Home Screen) แล้วกด <b>เพิ่ม</b> ครับ</p>',
+    installOther:'<p>บน Android/Chrome: แตะเมนู <b>⋮</b> แล้วเลือก <b>“ติดตั้งแอป”</b> หรือ “เพิ่มลงหน้าจอหลัก”</p><p>หากไม่เห็นเมนูติดตั้ง ลองเปิดหน้านี้ผ่าน <b>https</b> หรือ <b>localhost</b> ก่อนนะครับ (PWA ต้องการที่อยู่ปลอดภัย) และหลังเปิดครั้งแรกจะเล่นออฟไลน์ได้เลย</p>',
+    installTip:'<p>💡 ติดตั้งแล้วจะมีไอคอน ⭐ สวนเด็กน้อย ที่หน้าจอหลัก เปิดเล่นได้ทันที ไม่ต้องใช้เน็ต</p>',
+    installedToast:'ติดตั้งแอปเรียบร้อย เล่นได้จากหน้าจอหลักเลยครับ 🎉',
+  },
+  en: {
+    speechLang:'en-US',
+    docTitle:'Kids Fun Garden — Educational Games for Ages 2–3',
+    metaDesc:'Fun educational games for toddlers ages 2–3 in two languages, Thai and English: colors, animal sounds, counting, shapes, fruits, matching, body parts and finger painting — with spoken voice.',
+    appName:'Kids Fun Garden',
+    subtitle:'Educational games for little toddlers',
+    ageBadge:'🧒 Ages 2–3  •  Easy to tap  •  Two languages: Thai / English',
+    starsLabel:'My stars',
+    switchTo:'🇹🇭 ไทย',
+    install:'📲 Install app',
+    parents:'⚙️ For Parents',
+    hint:'👆 Tap a game to play — every game speaks aloud, so no reading is needed',
+    chooseGame:'Choose a game', back:'Back to home', hearAgain:'Listen again', game:'Game', close:'Close',
+    parentNote:'<b>For parents:</b> This game set is designed for toddlers aged 2–3 — big buttons, easy tapping, no timers and no losing. Spoken voice in two languages (Thai / English) invites your child to listen and repeat. Wrong answers are never punished — the game gently teaches the right answer and invites another try. Stars add positive encouragement. Play together and point out real things around you — clothing colors, storybook animal sounds, spoon counts, plate shapes, and body parts — for the best language and learning development. 💛',
+    cards:{
+      colors:['Colors','Match the colors'], animals:['Animal Sounds','Listen & remember'],
+      count:['Counting 1–5','Tap and count'], shapes:['Shapes','Circle • Star • Heart'],
+      fruits:['Fruits Around Me','Everyday words'], memory:['Match the Picture','Memory practice'],
+      body:['My Body','Eyes • Ears • Hands'], paint:['Finger Painting','Fine motor skills'],
+    },
+    games:{
+      colors:'🎨 Colors', animals:'🐶 Animal Sounds', count:'🔢 Counting 1–5', shapes:'⭐ Shapes',
+      fruits:'🍎 Fruits Around Me', memory:'🧠 Match the Picture', body:'👂 My Body', paint:'🖌️ Finger Painting',
+    },
+    praise:['Great job! 🎉','Excellent! ⭐','Wow, well done! 🌟','That\'s right! 💛','You are a superstar! 🎊'],
+    tryAgain:'Try again',
+    numWords:['zero','one','two','three','four','five','six','seven','eight','nine','ten'],
+    langSwitched:'Hello! Switched to English',
+    voiceOn:'Voice on',
+    endTitle:'You did it! 🎉', endSub:'You finished the game and earned lots of stars ⭐',
+    playAgain:'🔁 Play again', backHome:'🏠 Back to home', endSpeak:'You did it! Great job!',
+    cardDown:'Face-down card',
+    parentsTitle:'⚙️ For Parents',
+    voiceLabel:'🔊 Spoken voice (Thai / English)',
+    musicLabel:'🎵 Music & sound effects',
+    langRowLabel:'🌐 Language / ภาษา',
+    parentHow:'<b>How to play together:</b> Keep the voice on, invite your child to repeat the words and point to real things — clothing colors, animal sounds in storybooks, how many spoons on the table, the shape of a snack plate, and their own facial features.',
+    skillList:[['Colors','Tell colors apart and name basic colors'],['Animal Sounds','Listen, remember, and link sounds to animals'],['Counting 1–5','Tap-count one by one and understand quantities'],['Shapes','Circle, square, triangle, star, heart'],['Fruits / Body','Everyday vocabulary words'],['Match the Picture','Memory and observation'],['Finger Painting','Fine motor skills and hand–eye movement']],
+    starsTotal:(n)=>'⭐ Total stars: <b>'+n+'</b> (wrong answers are never punished)',
+    resetStars:'🗑️ Reset all stars', resetDone:'All stars have been reset ⭐',
+    installTitle:'📲 Install the “Kids Fun Garden” app',
+    installIOS:'<p>On iPhone/iPad: tap the <b>Share</b> button <b>⬆️</b>, choose <b>“Add to Home Screen”</b>, then tap <b>Add</b>.</p>',
+    installOther:'<p>On Android/Chrome: tap the <b>⋮</b> menu, then choose <b>“Install app”</b> or “Add to Home Screen”.</p><p>If you do not see the install option, open this page via <b>https</b> or <b>localhost</b> first (PWA needs a secure origin). After the first open it works offline too.</p>',
+    installTip:'<p>💡 Once installed, the ⭐ Kids Fun Garden icon appears on your home screen — open and play instantly, no internet needed.</p>',
+    installedToast:'App installed! Play it right from your home screen 🎉',
+  },
+};
+
+const settings = JSON.parse(localStorage.getItem('kids-settings') || '{}');
+const urlLang = new URLSearchParams(location.search).get('lang');
+const state = {
+  lang: (urlLang==='en' || urlLang==='th') ? urlLang : (settings.lang==='en' ? 'en' : 'th'),
+  speak: settings.speak !== false,
+  sound: settings.sound !== false,
+  stars: parseInt(localStorage.getItem('kids-stars') || '0', 10) || 0,
+  game: null, round: 0, totalRounds: 5, currentPrompt: '', busy: false,
+};
+const isEN = () => state.lang === 'en';
+const t = () => L[state.lang];
+const nm = (item) => isEN() ? item.en : item.th;
+const numWord = (n) => t().numWords[n];
+
+function saveSettings(){ localStorage.setItem('kids-settings', JSON.stringify({lang:state.lang, speak:state.speak, sound:state.sound})); }
+function updateStars(){ $('#starCount').textContent = '⭐ ' + t().starsLabel + ': ' + state.stars; $('#starCount').setAttribute('aria-label', t().starsLabel); }
+function addStars(n){ state.stars += n; localStorage.setItem('kids-stars', String(state.stars)); updateStars(); }
+
+function applyStaticLang(){
+  const d = t();
+  document.documentElement.lang = state.lang;
+  document.title = d.docTitle;
+  const meta = document.querySelector('meta[name="description"]'); if(meta) meta.setAttribute('content', d.metaDesc);
+  $('#appTitle').textContent = d.appName;
+  $('#appSubtitle').textContent = d.subtitle;
+  $('#ageBadge').textContent = d.ageBadge;
+  $('#langBtn').textContent = d.switchTo;
+  $('#langBtnGame').textContent = isEN() ? 'ไทย' : 'EN';
+  $('#installBtn').textContent = d.install;
+  $('#parentBtn').textContent = d.parents;
+  $('#hintLine').textContent = d.hint;
+  $('#gameGrid').setAttribute('aria-label', d.chooseGame);
+  $('#backBtn').setAttribute('aria-label', d.back);
+  $('#speakBtn').setAttribute('aria-label', d.hearAgain);
+  $('#parentNote').innerHTML = d.parentNote;
+  document.querySelectorAll('.game-card').forEach(card => {
+    const c = d.cards[card.dataset.game]; if(!c) return;
+    card.querySelector('.name').textContent = c[0];
+    card.querySelector('.skill').textContent = c[1];
+  });
+  if(state.game) $('#gameTitle').textContent = d.games[state.game];
+  updateStars();
+}
+function setLang(lang){
+  if(lang !== 'en' && lang !== 'th') return;
+  state.lang = lang;
+  saveSettings();
+  stopSpeak();
+  applyStaticLang();
+  sndTap();
+  if(state.game){ startGame(state.game); }
+  else { speak(t().langSwitched); }
+}
+function toggleLang(){ setLang(isEN() ? 'th' : 'en'); }
+
+/* เสียงพูดสองภาษา (Web Speech API) */
+const voices = {th:null, en:null};
+function loadVoices(){
+  if(!('speechSynthesis' in window)) return;
+  const vs = speechSynthesis.getVoices();
+  voices.th = vs.find(v => v.lang && v.lang.toLowerCase().startsWith('th')) || null;
+  voices.en = vs.find(v => v.lang && v.lang.toLowerCase().startsWith('en')) || null;
+}
+if ('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+let speakTimer = null;
+function speak(text){
+  state.currentPrompt = text;
+  if(!state.speak || !('speechSynthesis' in window)) return;
+  const lang = state.lang;
+  clearTimeout(speakTimer);
+  speakTimer = setTimeout(() => {
+    try{
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = t().speechLang; u.rate = isEN() ? 0.92 : 0.88; u.pitch = 1.12;
+      if(voices[lang]) u.voice = voices[lang];
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }, 60);
+}
+function stopSpeak(){ if('speechSynthesis' in window) speechSynthesis.cancel(); }
+
+/* เสียงดนตรีประกอบ (Web Audio) */
+let audioCtx = null;
+function tone(freq, t0, dur=0.16, type='sine'){
+  if(!state.sound) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, audioCtx.currentTime + t0);
+    g.gain.exponentialRampToValueAtTime(0.22, audioCtx.currentTime + t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + t0 + dur);
+    o.connect(g).connect(audioCtx.destination);
+    o.start(audioCtx.currentTime + t0); o.stop(audioCtx.currentTime + t0 + dur + 0.05);
+  }catch(e){}
+}
+const sndTap   = () => tone(520, 0, .12, 'triangle');
+const sndPop   = (i=0) => { tone(500 + i*90, 0, .16, 'triangle'); tone(760 + i*90, .06, .16, 'sine'); };
+const sndHappy = () => { [523,659,784,1047].forEach((f,i)=>tone(f, i*.11, .24, 'triangle')); };
+const sndWin   = () => { [523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f, i*.13, .3, 'triangle')); };
+
+function burstStars(x, y){
+  for(let i=0;i<14;i++){
+    const s = document.createElement('span');
+    s.className = 'burst-star'; s.textContent = pick(['⭐','🌟','💛','✨']);
+    s.style.left = x+'px'; s.style.top = y+'px';
+    s.style.setProperty('--dx', (Math.random()*340-170)+'px');
+    s.style.setProperty('--dy', (Math.random()*-260-40)+'px');
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(), 1050);
+  }
+}
+function showPraise(text){
+  const root = $('#overlayRoot');
+  root.innerHTML = '<div class="praise"><div class="bubble"><div class="emoji">🎉</div><div class="text"></div></div></div>';
+  $('.praise .text', root).textContent = text;
+  setTimeout(()=>{ root.innerHTML=''; }, 1500);
+}
+
+/* ================= ข้อมูลเกม (สองภาษา: th / en) ================= */
+const COLORS = [
+  {th:'แดง',    en:'red',    hex:'#FF5252', emoji:'🍎'}, {th:'น้ำเงิน', en:'blue',   hex:'#4EA8FF', emoji:'🔵'},
+  {th:'เหลือง',  en:'yellow',  hex:'#FFD43B', emoji:'🍌'}, {th:'เขียว',   en:'green',  hex:'#51CF66', emoji:'🍏'},
+  {th:'ส้ม',    en:'orange', hex:'#FF922B', emoji:'🍊'}, {th:'ชมพู',   en:'pink',   hex:'#F783AC', emoji:'🌸'},
+  {th:'ม่วง',   en:'purple', hex:'#B197FC', emoji:'🍇'}, {th:'น้ำตาล',  en:'brown',  hex:'#B08968', emoji:'🍫'},
+];
+const ANIMALS = [
+  {emoji:'🐶', th:'หมา', en:'dog',    soundTh:'โฮ่ง โฮ่ง',        soundEn:'woof woof'},
+  {emoji:'🐱', th:'แมว', en:'cat',    soundTh:'เหมียว เหมียว',    soundEn:'meow meow'},
+  {emoji:'🐮', th:'วัว', en:'cow',    soundTh:'มอ มอ',            soundEn:'moo moo'},
+  {emoji:'🦆', th:'เป็ด', en:'duck',   soundTh:'ก๊าบ ก๊าบ',        soundEn:'quack quack'},
+  {emoji:'🐸', th:'กบ', en:'frog',   soundTh:'อ๊บ อ๊บ',          soundEn:'ribbit ribbit'},
+  {emoji:'🐷', th:'หมู', en:'pig',    soundTh:'อู๊ด อู๊ด',        soundEn:'oink oink'},
+  {emoji:'🐦', th:'นก', en:'bird',   soundTh:'จิ๊บ จิ๊บ',        soundEn:'tweet tweet'},
+  {emoji:'🦁', th:'สิงโต', en:'lion',   soundTh:'โฮกกก',           soundEn:'roar'},
+  {emoji:'🐵', th:'ลิง', en:'monkey', soundTh:'จ๊าก จ๊าก',        soundEn:'oo oo ah ah'},
+  {emoji:'🐟', th:'ปลา', en:'fish',   soundTh:'บลู่ บลู่',        soundEn:'blub blub'},
+];
+const FRUITS = [
+  {emoji:'🍎', th:'แอปเปิ้ล', en:'apple'},       {emoji:'🍌', th:'กล้วย', en:'banana'},
+  {emoji:'🍊', th:'ส้ม', en:'orange'},          {emoji:'🍇', th:'องุ่น', en:'grapes'},
+  {emoji:'🍓', th:'สตรอว์เบอร์รี', en:'strawberry'}, {emoji:'🥭', th:'มะม่วง', en:'mango'},
+  {emoji:'🍉', th:'แตงโม', en:'watermelon'},    {emoji:'🍍', th:'สับปะรด', en:'pineapple'},
+  {emoji:'🍐', th:'ลูกแพร์', en:'pear'},
+];
+const SHAPES = [
+  {id:'circle',   th:'วงกลม',    en:'circle'},
+  {id:'square',   th:'สี่เหลี่ยม', en:'square'},
+  {id:'triangle', th:'สามเหลี่ยม', en:'triangle'},
+  {id:'star',     th:'ดาว',      en:'star'},
+  {id:'heart',    th:'หัวใจ',     en:'heart'},
+];
+const BODY = [
+  {emoji:'👁️', th:'ตา', en:'eye'},   {emoji:'👂', th:'หู', en:'ear'},
+  {emoji:'👃', th:'จมูก', en:'nose'}, {emoji:'👄', th:'ปาก', en:'mouth'},
+  {emoji:'🖐️', th:'มือ', en:'hand'}, {emoji:'🦶', th:'เท้า', en:'foot'},
+];
+const NUM_COLORS = ['#FF6B6B','#FF9F43','#4EA8FF','#51CF66','#B197FC','#F783AC'];
+const SHAPE_COLORS = ['#FF6B6B','#4EA8FF','#FFD43B','#51CF66','#B197FC','#FF922B'];
+const animalSound = (a) => isEN() ? a.soundEn : a.soundTh;
+
+function shapeSVG(id, color){
+  const inner = {
+    circle:   '<circle cx="50" cy="50" r="42"/>',
+    square:   '<rect x="12" y="12" width="76" height="76" rx="10"/>',
+    triangle: '<polygon points="50,10 92,86 8,86"/>',
+    star:     '<polygon points="50,4 62,37 97,37 69,58 80,92 50,71 20,92 31,58 3,37 38,37"/>',
+    heart:    '<path d="M50 88 C20 62 6 42 6 25 C6 11 16 4 28 4 C39 4 47 11 50 21 C53 11 61 4 72 4 C84 4 94 11 94 25 C94 42 80 62 50 88Z"/>',
+  }[id] || '';
+  return '<svg class="shape-svg" viewBox="0 0 100 100" fill="'+color+'" aria-hidden="true">'+inner+'</svg>';
+}
+
+const GAME_IDS = ['colors','animals','count','shapes','fruits','memory','body','paint'];
+
+/* ================= ตัวช่วยหน้าจอเกม ================= */
+const area = () => $('#gameArea');
+function setPrompt(main, sub){
+  area().innerHTML = '<h2 class="prompt"></h2>' + (sub ? '<p class="prompt-sub"></p>' : '') + '<div id="stage"></div>';
+  $('.prompt').textContent = main;
+  if(sub) $('.prompt-sub').textContent = sub;
+  speak(main + (sub ? ' ' + sub : ''));
+}
+function renderProgress(){
+  const p = $('#progress');
+  if(!state.totalRounds || state.game==='paint'){ p.innerHTML=''; return; }
+  let html = '';
+  for(let i=0;i<state.totalRounds;i++) html += '<i class="'+(i<state.round?'on':'')+'"></i>';
+  p.innerHTML = html;
+}
+function choiceButton(html, onTap, cls=''){
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'choice '+cls; b.innerHTML = html;
+  b.addEventListener('click', (e) => onTap(b, e));
+  return b;
+}
+function withLabel(btn, labelText){
+  btn.setAttribute('aria-label', labelText);
+  const wrap = document.createElement('div'); wrap.className='choice-col';
+  wrap.appendChild(btn);
+  if(labelText){ const label=document.createElement('span'); label.className='label-under'; label.textContent=labelText; wrap.appendChild(label); }
+  return wrap;
+}
+function handleCorrect(btn, praiseText, nextFn, speakText){
+  if(state.busy) return; state.busy = true;
+  const praise = praiseText || pick(t().praise);
+  const r = btn.getBoundingClientRect();
+  burstStars(r.left + r.width/2, r.top + r.height/2);
+  btn.classList.add('correct'); sndHappy(); addStars(1);
+  showPraise(praise);
+  speak((speakText ? speakText + ' ' : '') + praise);
+  setTimeout(()=>{ state.busy=false; nextFn && nextFn(); }, 1600);
+}
+function handleWrong(btn, learnText){
+  if(state.busy) return;
+  btn.classList.remove('wrong'); void btn.offsetWidth; btn.classList.add('wrong');
+  tone(340, 0, .18, 'sine'); tone(300, .14, .2, 'sine');
+  speak(learnText ? learnText + (isEN() ? '. ' : ' ') + t().tryAgain : t().tryAgain);
+  setTimeout(()=>btn.classList.remove('wrong'), 500);
+}
+function endScreen(){
+  state.round = state.totalRounds; renderProgress();
+  stopSpeak(); sndWin();
+  const d = t();
+  area().innerHTML =
+    '<div class="end-box"><div class="trophy">🏆</div>' +
+    '<h2 class="prompt"></h2>' +
+    '<p class="prompt-sub"></p>' +
+    '<div class="end-actions">' +
+      '<button class="big-btn green" id="againBtn" type="button"></button>' +
+      '<button class="big-btn" id="homeBtn2" type="button"></button>' +
+    '</div></div>';
+  $('.end-box .prompt').textContent = d.endTitle;
+  $('.end-box .prompt-sub').textContent = d.endSub;
+  $('#againBtn').textContent = d.playAgain;
+  $('#homeBtn2').textContent = d.backHome;
+  speak(d.endSpeak);
+  $('#againBtn').addEventListener('click', ()=>{ sndTap(); startGame(state.game); });
+  $('#homeBtn2').addEventListener('click', goHome);
+}
+function nextRound(fn){
+  state.round++; renderProgress();
+  if(state.round >= state.totalRounds) endScreen(); else fn();
+}
+
+/* ================= เกมที่ 1: เรียนรู้สี / Colors ================= */
+function gameColors(){
+  const target = pick(COLORS);
+  const opts = shuffle([target, ...sample(COLORS.filter(c=>c!==target), 2)]);
+  setPrompt(
+    isEN() ? 'What color is it? Find the color ' + nm(target) : 'สีอะไรเอ่ย? หาสี' + nm(target) + 'ให้หน่อย',
+    isEN() ? 'Tap the correct color circle 🎈' : 'แตะวงกลมสีที่ถูกต้อง 🎈'
+  );
+  const stage = $('#stage'); stage.className = 'choices';
+  opts.forEach(c => {
+    const wrap = document.createElement('div'); wrap.className = 'choice-col';
+    const b = choiceButton('<span class="color-dot" style="background:'+c.hex+'"></span>', (btn) => {
+      if(c === target){
+        handleCorrect(btn,
+          isEN() ? cap(nm(target)) + '! Great job!' : 'สี' + nm(target) + '! เก่งมาก!',
+          ()=>nextRound(gameColors),
+          isEN() ? 'This is ' + nm(c) : 'นี่คือสี' + nm(c));
+      } else {
+        handleWrong(btn, isEN() ? 'This is ' + nm(c) : 'นี่คือสี' + nm(c));
+      }
+    });
+    b.setAttribute('aria-label', nm(c));
+    wrap.appendChild(b); stage.appendChild(wrap);
+  });
+}
+
+/* ================= เกมที่ 2: เสียงสัตว์ / Animal Sounds ================= */
+function gameAnimals(){
+  const target = pick(ANIMALS);
+  const opts = shuffle([target, ...sample(ANIMALS.filter(a=>a!==target), 2)]);
+  setPrompt(
+    animalSound(target) + '! ' + (isEN() ? 'Whose sound is that?' : 'เสียงใครเอ่ย?'),
+    isEN() ? 'Listen to the sound, then tap the right animal 🐾' : 'ฟังเสียงแล้วแตะสัตว์ตัวที่ถูกต้อง 🐾'
+  );
+  const stage = $('#stage'); stage.className = 'choices';
+  opts.forEach(a => {
+    const b = choiceButton(a.emoji, (btn) => {
+      if(a === target){
+        handleCorrect(btn,
+          isEN() ? 'The ' + nm(a) + ' says ' + animalSound(a) + '!' : nm(a) + 'ร้อง ' + animalSound(a) + '!',
+          ()=>nextRound(gameAnimals));
+      } else {
+        handleWrong(btn, isEN() ? 'The ' + nm(a) + ' says ' + animalSound(a) : nm(a) + 'ร้อง ' + animalSound(a));
+      }
+    });
+    stage.appendChild(withLabel(b, nm(a)));
+  });
+}
+
+/* ================= เกมที่ 3: นับเลข 1-5 / Counting ================= */
+let countState = null;
+function gameCount(){
+  const n = 1 + Math.floor(Math.random()*5);
+  const animal = pick(ANIMALS.concat(FRUITS));
+  countState = {n, animal, tapped:0, stage:'tap'};
+  setPrompt(
+    isEN() ? 'Tap and count the ' + nm(animal) + '!' : 'แตะนับ ' + nm(animal) + ' ทีละตัวเลย!',
+    isEN() ? 'How many are there in all? 🤔' : 'ทั้งหมดมีกี่ตัวเอ่ย? 🤔'
+  );
+  const stage = $('#stage');
+  const zone = document.createElement('div'); zone.className='count-area';
+  for(let i=0;i<n;i++){
+    const b = document.createElement('button');
+    b.type='button'; b.className='count-item'; b.textContent = animal.emoji;
+    b.setAttribute('aria-label', isEN() ? nm(animal) + ' number ' + (i+1) : nm(animal) + ' ตัวที่ ' + (i+1));
+    b.addEventListener('click', () => tapCount(b));
+    zone.appendChild(b);
+  }
+  stage.appendChild(zone);
+}
+function tapCount(btn){
+  if(!countState || countState.stage !== 'tap' || btn.classList.contains('tapped')) return;
+  countState.tapped++;
+  btn.classList.add('tapped');
+  const badge = document.createElement('span'); badge.className='badge'; badge.textContent = countState.tapped;
+  btn.appendChild(badge);
+  sndPop(countState.tapped - 1);
+  speak(String(countState.tapped) + ' ' + numWord(countState.tapped));
+  if(countState.tapped >= countState.n){
+    countState.stage = 'quiz';
+    setTimeout(countQuiz, 900);
+  }
+}
+function countQuiz(){
+  const {n} = countState;
+  setPrompt(
+    isEN() ? 'How many in total?' : 'ทั้งหมดกี่ตัวเอ่ย?',
+    isEN() ? 'Is it ' + n + '? Tap the correct number 🔢' : n + ' ตัวใช่ไหม แตะเลขที่ถูกต้องนะ 🔢'
+  );
+  const pool = [1,2,3,4,5].filter(x => x !== n);
+  const finalOpts = shuffle([n, ...sample(pool, 2)]);
+  const stage = $('#stage'); stage.className = 'choices';
+  finalOpts.forEach((num) => {
+    const b = document.createElement('button');
+    b.type='button'; b.className='num-choice'; b.textContent = num;
+    b.style.background = NUM_COLORS[(num-1) % NUM_COLORS.length];
+    b.setAttribute('aria-label', isEN() ? 'Number ' + num : 'เลข ' + num);
+    b.addEventListener('click', () => {
+      if(num === n){
+        handleCorrect(b,
+          isEN() ? n + '! Great job!' : n + ' ตัว! เก่งมาก!',
+          ()=>nextRound(gameCount),
+          isEN() ? 'There are ' + n + ' in total' : 'ทั้งหมด ' + n + ' ตัว');
+      } else {
+        handleWrong(b, isEN() ? 'This is number ' + num + ' ' + numWord(num) : 'นี่เลข ' + num + ' ' + numWord(num));
+      }
+    });
+    stage.appendChild(b);
+  });
+}
+
+/* ================= เกมที่ 4: รูปทรง / Shapes ================= */
+function gameShapes(){
+  const target = pick(SHAPES);
+  const opts = shuffle([target, ...sample(SHAPES.filter(s=>s!==target), 2)]);
+  setPrompt(
+    isEN() ? 'Find the ' + nm(target) + ' shape' : 'หารูปทรง' + nm(target) + 'ให้หน่อย',
+    isEN() ? 'Tap the correct shape ⭐' : 'แตะรูปที่ถูกต้องเลย ⭐'
+  );
+  const stage = $('#stage'); stage.className = 'choices';
+  const colorMap = shuffle([...SHAPE_COLORS]);
+  opts.forEach((s, i) => {
+    const b = choiceButton(shapeSVG(s.id, colorMap[i]), (btn) => {
+      if(s === target){
+        handleCorrect(btn,
+          isEN() ? 'A ' + nm(s) + '! Great job!' : 'รูป' + nm(s) + '! เก่งมาก!',
+          ()=>nextRound(gameShapes));
+      } else {
+        handleWrong(btn, isEN() ? 'This is a ' + nm(s) : 'นี่คือรูป' + nm(s));
+      }
+    });
+    stage.appendChild(withLabel(b, nm(s)));
+  });
+}
+
+/* ================= เกมที่ 5: ผลไม้รอบตัว / Fruits ================= */
+function gameFruits(){
+  const target = pick(FRUITS);
+  const opts = shuffle([target, ...sample(FRUITS.filter(f=>f!==target), 2)]);
+  setPrompt(
+    isEN() ? 'Which one is the ' + nm(target) + '?' : 'อันไหนคือ' + nm(target) + 'เอ่ย?',
+    isEN() ? 'Tap the correct fruit 🍎' : 'แตะผลไม้ที่ถูกต้อง 🍎'
+  );
+  const stage = $('#stage'); stage.className = 'choices';
+  opts.forEach(f => {
+    const b = choiceButton(f.emoji, (btn) => {
+      if(f === target){
+        handleCorrect(btn,
+          isEN() ? cap(nm(f)) + '! Yummy! 🍎' : nm(f) + '! น่ากินจัง 🍎',
+          ()=>nextRound(gameFruits));
+      } else {
+        handleWrong(btn, isEN() ? 'This is the ' + nm(f) : 'นี่คือ' + nm(f));
+      }
+    });
+    stage.appendChild(withLabel(b, nm(f)));
+  });
+}
+
+/* ================= เกมที่ 6: จับคู่ภาพ / Memory Match (3 คู่) ================= */
+let mem = null;
+function gameMemory(){
+  const chosen = sample(ANIMALS.concat(FRUITS), 3);
+  const deck = shuffle(chosen.map((it,i)=>({...it, key:i})).flatMap(it=>[it,it]));
+  mem = {open:[], matched:0, total: chosen.length, lock:false};
+  setPrompt(
+    isEN() ? 'Match the pictures' : 'จับคู่ภาพเหมือนกัน',
+    isEN() ? 'Tap a card to flip it, find the matching pair 🧠' : 'แตะการ์ดเพื่อพลิก หาคู่ที่เหมือนกัน 🧠'
+  );
+  const stage = $('#stage');
+  const grid = document.createElement('div'); grid.className='memory-grid';
+  deck.forEach(card => {
+    const b = document.createElement('button');
+    b.type='button'; b.className='mem-card'; b.textContent = '❓';
+    b.dataset.key = card.key; b.dataset.emoji = card.emoji; b.dataset.name = nm(card);
+    b.setAttribute('aria-label', t().cardDown);
+    b.addEventListener('click', () => flipCard(b));
+    grid.appendChild(b);
+  });
+  stage.appendChild(grid);
+}
+function flipCard(btn){
+  if(!mem || mem.lock || btn.classList.contains('open') || btn.classList.contains('matched')) return;
+  btn.classList.add('open'); btn.textContent = btn.dataset.emoji;
+  btn.setAttribute('aria-label', btn.dataset.name);
+  sndTap(); speak(btn.dataset.name);
+  mem.open.push(btn);
+  if(mem.open.length === 2){
+    const [a,b] = mem.open;
+    if(a.dataset.key === b.dataset.key){
+      mem.matched++; addStars(1); sndHappy();
+      [a,b].forEach(x=>{ x.classList.add('matched'); const r=x.getBoundingClientRect(); burstStars(r.left+r.width/2, r.top+r.height/2); });
+      speak(isEN() ? 'You found the pair: ' + a.dataset.name + '! Great!' : 'เจอคู่แล้ว ' + a.dataset.name + ' เก่งมาก');
+      mem.open = [];
+      if(mem.matched >= mem.total){
+        mem.lock = true;
+        showPraise(isEN() ? 'All pairs found! 🎉' : 'จับคู่ครบทุกคู่! 🎉');
+        setTimeout(endScreen, 1600);
+      }
+    } else {
+      mem.lock = true;
+      setTimeout(()=>{ mem.open.forEach(x=>{ x.classList.remove('open'); x.textContent='❓'; x.setAttribute('aria-label', t().cardDown); }); mem.open=[]; mem.lock=false; }, 950);
+    }
+  }
+}
+
+/* ================= เกมที่ 7: ร่างกายหนู / My Body ================= */
+function gameBody(){
+  const target = pick(BODY);
+  const opts = shuffle([target, ...sample(BODY.filter(b=>b!==target), 2)]);
+  setPrompt(
+    isEN() ? 'Touch your ' + nm(target) + '!' : 'แตะ' + nm(target) + 'ให้หน่อย',
+    isEN() ? 'Point to your own ' + nm(target) + ' too 👆' : 'ชี้ที่' + nm(target) + 'ของหนูเองด้วยนะ 👆'
+  );
+  const stage = $('#stage'); stage.className = 'choices';
+  opts.forEach(part => {
+    const b = choiceButton(part.emoji, (btn) => {
+      if(part === target){
+        handleCorrect(btn,
+          isEN() ? 'This is your ' + nm(part) + '! Great job!' : 'นี่คือ' + nm(part) + '! เก่งมาก!',
+          ()=>nextRound(gameBody));
+      } else {
+        handleWrong(btn, isEN() ? 'This is your ' + nm(part) : 'นี่คือ' + nm(part));
+      }
+    });
+    stage.appendChild(withLabel(b, nm(part)));
+  });
+}
+
+/* ================= เกมที่ 8: ระบายสีนิ้ว / Finger Painting ================= */
+let paint = {color:'#FF6B6B', size:14, drawing:false, last:null};
+function gamePaint(){
+  state.totalRounds = 0; renderProgress();
+  const d = t();
+  setPrompt(
+    isEN() ? 'Paint any way you like!' : 'ระบายสีตามใจชอบเลย!',
+    isEN() ? 'Pick a color, then paint with your finger or a mouse 🎨' : 'เลือกสีแล้ววาดด้วยนิ้ว หรือเมาส์ได้เลย 🎨'
+  );
+  const stage = $('#stage');
+  const wrap = document.createElement('div'); wrap.className='paint-wrap';
+  wrap.innerHTML =
+    '<canvas id="paintCanvas" width="900" height="560"></canvas>' +
+    '<div class="palette" id="palette"></div>' +
+    '<div class="paint-tools">' +
+      '<button class="pill-btn" id="brushSmall" type="button"></button>' +
+      '<button class="pill-btn blue" id="brushBig" type="button"></button>' +
+      '<button class="pill-btn green" id="clearBtn" type="button"></button>' +
+    '</div>';
+  stage.appendChild(wrap);
+  const canvas = $('#paintCanvas');
+  canvas.setAttribute('aria-label', isEN() ? 'Drawing canvas' : 'กระดานวาดภาพ');
+  $('#brushSmall').textContent = isEN() ? '✏️ Thin brush' : '✏️ เส้นเล็ก';
+  $('#brushBig').textContent = isEN() ? '🖌️ Thick brush' : '🖌️ เส้นใหญ่';
+  $('#clearBtn').textContent = isEN() ? '🧽 Clear canvas' : '🧽 ล้างกระดาน';
+  const ctx = canvas.getContext('2d');
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const drawGuide = () => {
+    ctx.save(); ctx.globalAlpha = .16; ctx.font = '300px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText('🍎', 450, 290); ctx.restore();
+  };
+  drawGuide();
+
+  const palette = $('#palette');
+  COLORS.forEach(c => {
+    const b = document.createElement('button');
+    b.type='button'; b.className='pal' + (c.hex===paint.color ? ' sel' : ''); b.style.background = c.hex;
+    b.setAttribute('aria-label', isEN() ? 'Choose ' + nm(c) : 'เลือกสี' + nm(c));
+    b.addEventListener('click', () => {
+      paint.color = c.hex;
+      palette.querySelectorAll('.pal').forEach(x=>x.classList.remove('sel')); b.classList.add('sel');
+      sndPop(1); speak(nm(c));
+    });
+    palette.appendChild(b);
+  });
+  $('#brushSmall').addEventListener('click', ()=>{ paint.size=8; sndTap(); speak(isEN() ? 'Thin brush' : 'เส้นเล็ก'); });
+  $('#brushBig').addEventListener('click', ()=>{ paint.size=22; sndTap(); speak(isEN() ? 'Thick brush' : 'เส้นใหญ่'); });
+  $('#clearBtn').addEventListener('click', ()=>{
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    drawGuide();
+    sndTap(); speak(isEN() ? 'Canvas cleared. Paint again!' : 'ล้างกระดานแล้ว วาดใหม่เลย');
+  });
+
+  function pos(e){
+    const r = canvas.getBoundingClientRect();
+    return { x:(e.clientX-r.left) * canvas.width/r.width, y:(e.clientY-r.top) * canvas.height/r.height };
+  }
+  canvas.addEventListener('pointerdown', e => {
+    paint.drawing = true; paint.last = pos(e);
+    try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
+    ctx.fillStyle = paint.color; ctx.beginPath(); ctx.arc(paint.last.x, paint.last.y, paint.size/2, 0, Math.PI*2); ctx.fill();
+    tone(600 + Math.random()*300, 0, .08, 'sine');
+  });
+  canvas.addEventListener('pointermove', e => {
+    if(!paint.drawing) return;
+    const p = pos(e);
+    ctx.strokeStyle = paint.color; ctx.lineWidth = paint.size;
+    ctx.beginPath(); ctx.moveTo(paint.last.x, paint.last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+    paint.last = p;
+  });
+  ['pointerup','pointercancel'].forEach(ev => canvas.addEventListener(ev, ()=>{
+    if(paint.drawing){ paint.drawing=false; addStars(1); tone(880,0,.15,'triangle'); }
+  }));
+}
+
+/* ================= เริ่มเกม / กลับบ้าน ================= */
+const GAME_FN = {colors:gameColors, animals:gameAnimals, count:gameCount, shapes:gameShapes,
+                 fruits:gameFruits, memory:gameMemory, body:gameBody, paint:gamePaint};
+function startGame(id){
+  state.game = id; state.round = 0; state.busy = false; countState = null; mem = null;
+  state.totalRounds = id==='paint' ? 0 : 5;
+  $('#homeView').classList.add('hidden');
+  $('#gameView').classList.remove('hidden');
+  $('#gameTitle').textContent = t().games[id];
+  window.scrollTo({top:0, behavior:'smooth'});
+  renderProgress();
+  GAME_FN[id]();
+  // รองรับ shortcut จาก manifest เช่น #animals
+  const langParam = isEN() ? '?lang=en' : '';
+  history.replaceState(null,'',langParam + '#' + id);
+}
+function goHome(){
+  state.game = null; stopSpeak(); sndTap();
+  $('#gameView').classList.add('hidden');
+  $('#homeView').classList.remove('hidden');
+  renderProgress(); history.replaceState(null,' ', isEN() ? '?lang=en' : ' ');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.querySelectorAll('.game-card').forEach(btn =>
+  btn.addEventListener('click', ()=>{ sndTap(); startGame(btn.dataset.game); }));
+$('#backBtn').addEventListener('click', goHome);
+$('#speakBtn').addEventListener('click', ()=>{ sndTap(); if(state.currentPrompt) speak(state.currentPrompt); });
+$('#langBtn').addEventListener('click', toggleLang);
+$('#langBtnGame').addEventListener('click', toggleLang);
+
+/* ลูกโป่งพื้นหลัง */
+(function(){
+  const box = $('#bubbles'); const cols = ['#FFD43B','#FF6B9D','#4EA8FF','#51CF66','#B197FC','#FF9F43'];
+  for(let i=0;i<16;i++){
+    const s = document.createElement('span');
+    const sz = 14 + Math.random()*44;
+    s.style.width = s.style.height = sz+'px';
+    s.style.left = (Math.random()*96)+'vw';
+    s.style.background = pick(cols);
+    s.style.animationDuration = (14 + Math.random()*18)+'s';
+    s.style.animationDelay = (-Math.random()*20)+'s';
+    box.appendChild(s);
+  }
+})();
+applyStaticLang();
+
+/* ================= มุมผู้ปกครอง + ติดตั้ง PWA ================= */
+function toast(msg, ms=3200){
+  document.querySelectorAll('.toast').forEach(t=>t.remove());
+  const el = document.createElement('div'); el.className='toast'; el.textContent = msg;
+  document.body.appendChild(el); setTimeout(()=>el.remove(), ms);
+}
+function openModal(html){
+  $('#overlayRoot').innerHTML = '<div class="modal-bg" id="modalBg"><div class="modal" role="dialog" aria-modal="true">' + html + '</div></div>';
+  $('#modalBg').addEventListener('click', e => { if(e.target.id==='modalBg') closeModal(); });
+}
+function closeModal(){ $('#overlayRoot').innerHTML=''; }
+function openParent(){
+  const d = t();
+  const skills = d.skillList.map(([a,b]) => '<li><b>'+a+'</b> — '+b+'</li>').join('');
+  openModal(
+    '<div class="close-row"><button class="icon-btn" id="mClose" type="button" aria-label="'+d.close+'">✕</button></div>' +
+    '<h2>'+d.parentsTitle+'</h2>' +
+    '<div class="toggle-row"><span>'+d.langRowLabel+'</span><button class="pill-btn purple" id="tgLang" type="button">'+d.switchTo+'</button></div>' +
+    '<div class="toggle-row"><span>'+d.voiceLabel+'</span><button class="switch'+(state.speak?' on':'')+'" id="tgSpeak" type="button" aria-label="'+d.voiceLabel+'"></button></div>' +
+    '<div class="toggle-row"><span>'+d.musicLabel+'</span><button class="switch'+(state.sound?' on':'')+'" id="tgSound" type="button" aria-label="'+d.musicLabel+'"></button></div>' +
+    '<p style="margin-top:14px">'+d.parentHow+'</p>' +
+    '<ul>'+skills+'</ul>' +
+    '<p>'+d.starsTotal(state.stars)+'</p>' +
+    '<button class="danger-btn" id="resetStars" type="button">'+d.resetStars+'</button>'
+  );
+  $('#mClose').addEventListener('click', closeModal);
+  $('#tgLang').addEventListener('click', () => { toggleLang(); openParent(); });
+  $('#tgSpeak').addEventListener('click', e => { state.speak=!state.speak; e.currentTarget.classList.toggle('on', state.speak); saveSettings(); if(!state.speak) stopSpeak(); else { sndTap(); speak(t().voiceOn); } });
+  $('#tgSound').addEventListener('click', e => { state.sound=!state.sound; e.currentTarget.classList.toggle('on', state.sound); saveSettings(); if(state.sound) sndHappy(); });
+  $('#resetStars').addEventListener('click', () => { state.stars=0; localStorage.setItem('kids-stars','0'); updateStars(); closeModal(); toast(t().resetDone); });
+}
+$('#parentBtn').addEventListener('click', () => { sndTap(); openParent(); });
+
+/* ติดตั้ง PWA */
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); deferredPrompt = e;
+  $('#installBtn').classList.remove('hidden');
+});
+window.addEventListener('appinstalled', () => { deferredPrompt=null; toast(t().installedToast); });
+$('#installBtn').addEventListener('click', async () => {
+  sndTap();
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    try{ await deferredPrompt.userChoice; }catch(e){}
+    deferredPrompt = null;
+  } else {
+    const d = t();
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    openModal(
+      '<div class="close-row"><button class="icon-btn" id="mClose2" type="button" aria-label="'+d.close+'">✕</button></div>' +
+      '<h2>'+d.installTitle+'</h2>' +
+      (isIOS ? d.installIOS : d.installOther) +
+      d.installTip
+    );
+    $('#mClose2').addEventListener('click', closeModal);
+  }
+});
+
+/* เปิดลิงก์ตรงเกม เช่น #animals จาก shortcut ของแอป */
+(function(){
+  const h = location.hash.replace('#','');
+  if(GAME_FN[h]) startGame(h);
+})();
+
+/* Service Worker (ต้องรองรับ https / localhost) */
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
