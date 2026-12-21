@@ -248,7 +248,7 @@ const L = {
     langSwitched:'สวัสดีครับ เปลี่ยนเป็นภาษาไทยแล้ว',
     voiceOn:'เปิดเสียงพูดแล้ว',
     testVoice:'🔊 ทดสอบเสียงพูด', testVoiceText:'สวัสดีครับ นี่คือเสียงภาษาไทย',
-    voiceModeLocal:'โหมดเสียง: เสียงพูดคุณภาพสูง (ใช้เน็ต ถ้าไม่มีเน็ตจะใช้เสียงในเครื่อง)',
+    voiceModeLocal:'โหมดเสียง: เสียงพูดธรรมชาติแบบออนไลน์ (มีเสียงในเครื่องสำรอง)',
     voiceModeWeb:'โหมดเสียง: ใช้เสียงพูดของเบราว์เซอร์',
     endTitle:'เก่งมากเลย! 🎉', endSub:'หนูเล่นจบแล้ว ได้ดาวเพิ่มเยอะเลย ⭐',
     playAgain:'🔁 เล่นอีกครั้ง', backHome:'🏠 กลับหน้าแรก', endSpeak:'เก่งมากเลย เล่นจบแล้ว เยี่ยมที่สุด',
@@ -297,7 +297,7 @@ const L = {
     langSwitched:'Hello! Switched to English',
     voiceOn:'Voice on',
     testVoice:'🔊 Test voice', testVoiceText:'Hello! This is the English voice.',
-    voiceModeLocal:'Voice mode: high-quality speech (online; falls back to this computer offline)',
+    voiceModeLocal:'Voice mode: natural online speech (local fallback available)',
     voiceModeWeb:'Voice mode: browser speech',
     endTitle:'You did it! 🎉', endSub:'You finished the game and earned lots of stars ⭐',
     playAgain:'🔁 Play again', backHome:'🏠 Back to home', endSpeak:'You did it! Great job!',
@@ -386,6 +386,7 @@ if ('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged 
 let speakTimer = null;
 
 /* เมื่อเปิดเกมบนเครื่องนี้ (localhost) จะใช้ TTS ของเซิร์ฟเวอร์ในเครื่องผ่าน /tts
+   (Edge Neural TTS เสียงธรรมชาติ + Fallback Google Translate TTS)
    ทำให้เสียงไทยออกแน่นอน แม้ Chrome จะไม่มีเสียงไทย (เช่น Chrome Linux ปกติ)
    ถ้าเปิดจากเครื่องอื่นจะใช้ Web Speech API ตามปกติ */
 const useLocalTTS = ['localhost','127.0.0.1','::1','[::1]'].includes(location.hostname);
@@ -475,7 +476,7 @@ function speak(text){
       };
       /* ถ้าออฟไลน์ ให้ใช้เสียงในเครื่องทันทีไม่ต้องรอเน็ต */
       if(navigator.onLine === false){ viaServerSay(); return; }
-      /* 1) เสียงคุณภาพสูงจาก Google TTS (mp3) ผ่าน /tts
+      /* 1) เสียงธรรมชาติจาก Edge Neural TTS (mp3) ผ่าน /tts (เซิร์ฟเวอร์มี Google TTS สำรองให้อีกชั้น)
          2) ถ้าไม่มีอินเทอร์เน็ต/โหลดไม่ได้ ใช้ /say (spd-say)
          3) สุดท้ายค่อยใช้ Web Speech ของเบราว์เซอร์ */
       const audio = new Audio();

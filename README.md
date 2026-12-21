@@ -44,14 +44,19 @@ python3 -m http.server 8000
 
 มีไฟล์ช่วยรันในเครื่อง:
 - `launch.sh` — เปิดเกมเป็นหน้าต่างแอป Chrome (`--app`) พร้อม `--enable-speech-dispatcher` เพื่อให้เสียงพูดไทยทำงาน (และซ่อนแถบคำเตือนด้วย `--test-type`) ใช้โปรไฟล์แยกที่ `~/.local/share/kids-edu-game/chrome-profile`
-- `server.py` — เว็บเซิร์ฟเวอร์ในเครื่อง (ไฟล์เกม + endpoint `/tts?lang=th|en&text=...` ที่ส่งเสียงพูดไทย/อังกฤษคุณภาพดีจาก Google Translate TTS เป็น mp3 และแคชไว้ในเครื่อง + endpoint สำรอง `/say` ที่เรียก `spd-say` ไว้ใช้ตอนไม่มีอินเทอร์เน็ต)
+- `server.py` — เว็บเซิร์ฟเวอร์ในเครื่อง (ไฟล์เกม + endpoint `/tts?lang=th|en&text=...` ที่ส่งเสียงพูดธรรมชาติจาก **Microsoft Edge Neural TTS** เป็น mp3: ไทยเสียงชาย Niwat, อังกฤษเสียงหญิง Emma และแคชไฟล์ถาวรที่ `~/.cache/kids-edu-game/tts` + ถ้า Edge ใช้ไม่ได้จะ fallback เป็น Google Translate TTS + endpoint สำรอง `/say` ที่เรียก `spd-say` ไว้ใช้ตอนไม่มีอินเทอร์เน็ต)
+- `.tts-libs/` — ไลบรารี `edge-tts` และ dependencies ที่ติดตั้งแยกไว้ในโปรเจกต์ (ไม่ต้องใช้ sudo)
+- `voice-samples/` — ไฟล์เสียงตัวอย่างเทียบเสียง (สำเนาไว้ที่ `~/Desktop/voice-samples/`)
 - `kids-edu-game.service` — systemd user service รัน `server.py` ที่ `http://localhost:8765/` (เฉพาะในเครื่อง) เริ่มอัตโนมัติเมื่อล็อกอิน
 - `kids-edu-game.desktop` — ไอคอนในเมนูแอปและหน้าจอ Desktop
 
 > **เสียงพูดบนเครื่องนี้:** เมื่อเปิดผ่าน `http://localhost:8765/` เกมจะเล่นเสียงพูดจาก `/tts` ของ `server.py`
-> (เสียงไทย/อังกฤษคุณภาพดีจาก Google Translate TTS, ต้องใช้อินเทอร์เน็ต; ไฟล์เสียงถูกแคชไว้ในเครื่อง)
-> ถ้าไม่มีอินเทอร์เน็ต จะ fallback ไปใช้ `/say` (speech-dispatcher + espeak-ng) โดยอัตโนมัติ
+> เป็นเสียงธรรมชาติจาก **Microsoft Edge Neural TTS** (ฟรี): ภาษาไทยเสียง **Niwat** (คุณลักษณะ Friendly, Positive),
+> ภาษาอังกฤษเสียง **Emma** อ่านช้าลง 8% ให้เด็กฟังตามทัน • ต้องใช้อินเทอร์เน็ตครั้งแรกของแต่ละประโยค
+> หลังจากนั้นไฟล์เสียงถูกแคชถาวรที่ `~/.cache/kids-edu-game/tts` เล่นซ้ำได้ทันที
+> ลำดับ fallback อัตโนมัติ: Edge Neural → Google Translate TTS → `/say` (speech-dispatcher + espeak-ng)
 > ส่วนการเปิดจากเครื่องอื่น/ออนไลน์จะใช้ Web Speech API ของเบราว์เซอร์นั้นตามเดิม
+> (เสียงหญิงไทย `th-TH-PremwadeeNeural` ก็มีให้ใช้ แต่บริการตอบช้าไม่คงที่ จึงเลือก Niwat เป็นค่าเริ่มต้น)
 
 วิธีติดตั้ง (ทำไว้แล้วบนเครื่องนี้):
 ```bash
