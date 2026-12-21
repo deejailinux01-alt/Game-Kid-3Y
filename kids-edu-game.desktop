@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=สวนสนุกเด็กน้อย
+Name[en]=Kids Fun Garden
+Comment=เกมการศึกษา 2 ภาษา (ไทย/English) สำหรับเด็ก 2-3 ขวบ
+Exec=/home/deejai/kids-edu-game/launch.sh
+Icon=/home/deejai/kids-edu-game/icons/icon-512.png
+Terminal=false
+Categories=Education;Game;
+StartupNotify=true
+StartupWMClass=KidsFunGarden

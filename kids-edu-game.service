@@ -1,0 +1,12 @@
+[Unit]
+Description=Kids Fun Garden — local web server (port 8765)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/deejai/kids-edu-game/server.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
