@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="สวนเด็กน้อย">
-<meta name="description" content="เกมการศึกษาแสนสนุกสำหรับเด็กอายุ 2-3 ขวบ สองภาษา ไทย / English: เรียนรู้สี เสียงสัตว์ นับเลข รูปทรง ผลไม้ จับคู่ภาพ ร่างกาย และระบายสี พร้อมเสียงพูด">
+<meta name="description" content="เกมการศึกษาแสนสนุกสำหรับเด็กอายุ 2-3 ขวบ สองภาษา ไทย / English 16 เกม: สี เสียงสัตว์ นับเลข รูปทรง ผลไม้ จับคู่ภาพ ร่างกาย ระบายสี ยานพาหนะ ธรรมชาติ ตรงข้าม อารมณ์ ของใช้ในบ้าน เครื่องดนตรี ตัวอักษร และเงา/แยกประเภท พร้อมเสียงพูด">
 <title>สวนสนุกเด็กน้อย — เกมการศึกษา อายุ 2-3 ขวบ</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
@@ -68,6 +68,10 @@
   .game-card.c3 .skill{background:var(--orange);} .game-card.c4 .skill{background:var(--purple);}
   .game-card.c5 .skill{background:var(--green);} .game-card.c6 .skill{background:#F06595;}
   .game-card.c7 .skill{background:#3BC9DB;} .game-card.c8 .skill{background:#E8590C;}
+  .game-card.c9 .skill{background:#845EF7;} .game-card.c10 .skill{background:#0CA678;}
+  .game-card.c11 .skill{background:#F76707;} .game-card.c12 .skill{background:#E64980;}
+  .game-card.c13 .skill{background:#1098AD;} .game-card.c14 .skill{background:#D6336C;}
+  .game-card.c15 .skill{background:#5C7CFA;} .game-card.c16 .skill{background:#F59F00;}
   .game-card:hover{transform:translateY(-3px) rotate(-1deg);}
 
   footer.parent-note{margin-top:26px; background:rgba(255,255,255,.85); border:3px dashed #FFD8A8; border-radius:24px; padding:16px 20px; font-size:15px; line-height:1.65;}
@@ -98,8 +102,33 @@
   @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.22) rotate(-3deg)}70%{transform:scale(1.08) rotate(3deg)}100%{transform:scale(1)}}
   .color-dot{width:78%; height:78%; border-radius:50%; box-shadow:inset 0 -10px 0 rgba(0,0,0,.13), 0 8px 16px rgba(0,0,0,.18);}
   .shape-svg{width:82%; height:82%; filter:drop-shadow(0 8px 10px rgba(0,0,0,.18));}
-  .label-under{font-size:clamp(18px,5vw,24px); font-weight:800;}
-  .choice-col{display:flex; flex-direction:column; align-items:center; gap:8px;}
+  .label-under{font-size:clamp(18px,5vw,24px); font-weight:800; max-width:100%; text-align:center; line-height:1.15; overflow-wrap:anywhere;}
+  .choice-col{display:flex; flex-direction:column; align-items:center; gap:8px; max-width:100%;}
+
+  /* ตัวอักษร: ตัวใหญ่ + ภาพคำตัวอย่าง */
+  .choice.letter-choice{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; padding:6px; height:auto; min-height:clamp(96px,27.5vw,168px);}
+  .letter-glyph{font-size:clamp(40px,11vw,72px); font-weight:800; line-height:1.05; color:#5F3DC4;}
+  .letter-pic{font-size:clamp(22px,6vw,32px); line-height:1.1;}
+  .letter-word{font-size:clamp(12px,3vw,16px); font-weight:800; line-height:1.12; color:#5F3DC4; max-width:100%; text-align:center; overflow-wrap:anywhere;}
+
+  /* เงา: เห็นเป็นเงาดำแล้วเลือกภาพสีที่ตรงกัน */
+  .shadow-stage{display:flex; flex-direction:column; align-items:center;}
+  .shadow-card{min-width:clamp(124px,34vw,172px); min-height:clamp(124px,34vw,172px); background:#fff; border:5px dashed #D0BFFF;
+    border-radius:32px; display:grid; place-items:center; box-shadow:var(--shadow); margin:4px auto 10px; padding:14px;}
+  .shadow-emoji{font-size:clamp(76px,22vw,116px); line-height:1; display:block; filter:brightness(0); opacity:.86;}
+
+  /* ตรงข้าม: การ์ดคำตั้งต้น + ตัวเลือก */
+  .opp-card{display:flex; width:fit-content; flex-direction:column; align-items:center; justify-content:center; gap:2px; background:#fff;
+    border:5px solid #FFE0B2; border-radius:32px; padding:10px 22px 12px; min-width:132px; max-width:88vw; margin:4px auto 10px;
+    box-shadow:var(--shadow); text-align:center;}
+  .opp-emoji{font-size:clamp(48px,13vw,66px); line-height:1.15;}
+  .opp-emoji.multi{font-size:clamp(32px,8.5vw,46px);}
+  .opp-label{font-size:clamp(22px,6vw,30px); font-weight:800; color:#8A6D3B;}
+  .opp-choice-emoji{font-size:clamp(58px,16vw,92px); line-height:1.1; text-align:center;}
+  .opp-choice-emoji.multi{font-size:clamp(26px,7vw,44px);}
+
+  /* เครื่องดนตรี: ไอคอน SVG วาดเอง */
+  .music-svg{width:82%; height:82%; display:block; filter:drop-shadow(0 6px 8px rgba(0,0,0,.15));}
 
   .count-area{display:flex; flex-wrap:wrap; justify-content:center; gap:14px; max-width:560px; margin:6px auto 14px; padding:10px;}
   .count-item{position:relative; border:none; background:transparent; cursor:pointer; font-size:clamp(58px,15vw,88px); line-height:1.2; padding:8px; font-family:inherit;}
@@ -187,6 +216,14 @@
       <button class="game-card c6" data-game="memory" type="button"><span class="icon">🧠</span><span class="name">จับคู่ภาพ</span><span class="skill">ฝึกความจำ</span></button>
       <button class="game-card c7" data-game="body" type="button"><span class="icon">👂</span><span class="name">ร่างกายหนู</span><span class="skill">ตา หู ปาก มือ</span></button>
       <button class="game-card c8" data-game="paint" type="button"><span class="icon">🖌️</span><span class="name">ระบายสีนิ้ว</span><span class="skill">ฝึกกล้ามเนื้อมัดเล็ก</span></button>
+      <button class="game-card c9" data-game="vehicles" type="button"><span class="icon">🚗</span><span class="name">ยานพาหนะ</span><span class="skill">20 ชนิด</span></button>
+      <button class="game-card c10" data-game="nature" type="button"><span class="icon">🌦️</span><span class="name">อากาศและธรรมชาติ</span><span class="skill">20 อย่าง</span></button>
+      <button class="game-card c11" data-game="opposites" type="button"><span class="icon">🔄</span><span class="name">ตรงข้าม</span><span class="skill">20 คู่</span></button>
+      <button class="game-card c12" data-game="feelings" type="button"><span class="icon">😊</span><span class="name">อารมณ์</span><span class="skill">20 หน้า</span></button>
+      <button class="game-card c13" data-game="home" type="button"><span class="icon">🏠</span><span class="name">ของใช้ในบ้าน</span><span class="skill">20 อย่าง</span></button>
+      <button class="game-card c14" data-game="music" type="button"><span class="icon">🎺</span><span class="name">เครื่องดนตรี</span><span class="skill">20 ชนิด • มีเสียง</span></button>
+      <button class="game-card c15" data-game="letters" type="button"><span class="icon">🔤</span><span class="name">ตัวอักษร</span><span class="skill">ก–ฮ 44 ตัว</span></button>
+      <button class="game-card c16" data-game="shadow" type="button"><span class="icon">🧩</span><span class="name">เงาและแยกประเภท</span><span class="skill">10 เงา + 10 แยกประเภท</span></button>
     </section>
 
     <footer class="parent-note" id="parentNote"></footer>
@@ -221,7 +258,7 @@ const L = {
   th: {
     speechLang:'th-TH',
     docTitle:'สวนสนุกเด็กน้อย — เกมการศึกษา อายุ 2-3 ขวบ',
-    metaDesc:'เกมการศึกษาแสนสนุกสำหรับเด็กอายุ 2-3 ขวบ สองภาษา ไทย / English: เรียนรู้สี เสียงสัตว์ นับเลข รูปทรง ผลไม้ จับคู่ภาพ ร่างกาย และระบายสี พร้อมเสียงพูด',
+    metaDesc:'เกมการศึกษาแสนสนุกสำหรับเด็กอายุ 2-3 ขวบ สองภาษา ไทย / English 16 เกม: สี เสียงสัตว์ นับเลข รูปทรง ผลไม้ จับคู่ภาพ ร่างกาย ระบายสี ยานพาหนะ ธรรมชาติ ตรงข้าม อารมณ์ ของใช้ในบ้าน เครื่องดนตรี ตัวอักษร และเงา/แยกประเภท พร้อมเสียงพูด',
     appName:'สวนสนุกเด็กน้อย',
     subtitle:'เกมการศึกษาสำหรับหนูน้อยวัยเตาะแตะ',
     ageBadge:'🧒 อายุ 2–3 ขวบ  •  แตะง่าย  •  สองภาษา ไทย / English',
@@ -231,16 +268,22 @@ const L = {
     parents:'⚙️ มุมผู้ปกครอง',
     hint:'👆 แตะรูปเกมเพื่อเริ่มเล่น — มีเสียงพูดบอกทุกครั้ง ไม่ต้องอ่านหนังสือก็เล่นได้',
     chooseGame:'เลือกเกม', back:'กลับหน้าแรก', hearAgain:'ฟังเสียงอีกครั้ง', game:'เกม', close:'ปิด',
-    parentNote:'<b>สำหรับผู้ปกครอง:</b> เกมชุดนี้ออกแบบตามพัฒนาการเด็ก 2–3 ขวบ — ปุ่มใหญ่ แตะง่าย ไม่มีเวลาเร่ง ไม่มีแพ้ มีเสียงพูด 2 ภาษา (ไทย / English) ชวนให้ฟังและพูดตาม ตอบผิดจะไม่ถูกลงโทษ แค่ชวนลองใหม่และบอกคำตอบให้เรียนรู้ สะสมดาวเพื่อเสริมแรงเชิงบวก เล่นร่วมกับลูกและชวนชี้สิ่งของจริงรอบตัวไปด้วย จะช่วยพัฒนาภาษาและการเรียนรู้ได้ดีที่สุดครับ 💛',
+    parentNote:'<b>สำหรับผู้ปกครอง:</b> เกมชุดนี้มี 16 เกม ออกแบบตามพัฒนาการเด็ก 2–3 ขวบ — ปุ่มใหญ่ แตะง่าย ไม่มีเวลาเร่ง ไม่มีแพ้ มีเสียงพูด 2 ภาษา (ไทย / English) ชวนให้ฟังและพูดตาม ตอบผิดจะไม่ถูกลงโทษ แค่ชวนลองใหม่และบอกคำตอบให้เรียนรู้ สะสมดาวเพื่อเสริมแรงเชิงบวก เล่นร่วมกับลูกและชวนชี้สิ่งของจริงรอบตัวไปด้วย เช่น สีเสื้อผ้า ยานพาหนะบนถนน อากาศวันนี้ ของใช้ในบ้าน และเสียงเครื่องดนตรี จะช่วยพัฒนาภาษาและการเรียนรู้ได้ดีที่สุดครับ 💛',
     cards:{
       colors:['เรียนรู้สี','20 สีสันน่ารู้'], animals:['เสียงสัตว์','20 เสียงสัตว์'],
       count:['นับเลข 1–5','20 ข้อ • แตะนับ'], shapes:['รูปทรง','20 รูปทรง'],
       fruits:['ผลไม้รอบตัว','20 ผลไม้'], memory:['จับคู่ภาพ','10 ด่าน • เริ่มจาก 1 คู่'],
       body:['ร่างกายหนู','20 ส่วน'], paint:['ระบายสีนิ้ว','20 สีให้เลือก'],
+      vehicles:['ยานพาหนะ','20 ชนิด'], nature:['อากาศและธรรมชาติ','20 อย่าง'],
+      opposites:['ตรงข้าม','20 คู่'], feelings:['อารมณ์','20 หน้า'],
+      home:['ของใช้ในบ้าน','20 อย่าง'], music:['เครื่องดนตรี','20 ชนิด • มีเสียง'],
+      letters:['ตัวอักษร','ก–ฮ 44 ตัว'], shadow:['เงาและแยกประเภท','10 เงา + 10 แยกประเภท'],
     },
     games:{
       colors:'🎨 เรียนรู้สี', animals:'🐶 เสียงสัตว์', count:'🔢 นับเลข 1–5', shapes:'⭐ รูปทรง',
       fruits:'🍎 ผลไม้รอบตัว', memory:'🧠 จับคู่ภาพ', body:'👂 ร่างกายหนู', paint:'🖌️ ระบายสีนิ้ว',
+      vehicles:'🚗 ยานพาหนะ', nature:'🌦️ อากาศและธรรมชาติ', opposites:'🔄 ตรงข้าม', feelings:'😊 อารมณ์',
+      home:'🏠 ของใช้ในบ้าน', music:'🎺 เครื่องดนตรี', letters:'🔤 ตัวอักษร', shadow:'🧩 เงาและแยกประเภท',
     },
     praise:['เก่งมาก! 🎉','ยอดเยี่ยม! ⭐','ว้าว เก่งจัง! 🌟','ถูกต้องเลย! 💛','หนูเก่งที่สุด! 🎊'],
     tryAgain:'ลองดูอีกครั้งนะ',
@@ -257,8 +300,8 @@ const L = {
     voiceLabel:'🔊 เสียงพูด (ไทย / English)',
     musicLabel:'🎵 เสียงดนตรีประกอบ',
     langRowLabel:'🌐 ภาษา / Language',
-    parentHow:'<b>วิธีเล่นร่วมกับลูก:</b> เปิดเสียงพูดไว้ แล้วชวนลูกพูดตามและชี้สิ่งของจริง เช่น สีของเสื้อผ้า เสียงสัตว์ในนิทาน จำนวนช้อนบนโต๊ะ รูปทรงจานขนม และอวัยวะบนใบหน้าของตัวเอง',
-    skillList:[['เรียนรู้สี','แยกแยะและเรียกชื่อสีพื้นฐาน'],['เสียงสัตว์','ฟัง จำ และเชื่อมเสียงกับสัตว์'],['นับเลข 1–5','แตะนับทีละตัว เข้าใจจำนวน'],['รูปทรง','วงกลม สี่เหลี่ยม สามเหลี่ยม ดาว หัวใจ'],['ผลไม้ / ร่างกาย','คำศัพท์รอบตัวในชีวิตประจำวัน'],['จับคู่ภาพ','ความจำและการสังเกต'],['ระบายสีนิ้ว','กล้ามเนื้อมัดเล็กและการเคลื่อนไหว']],
+    parentHow:'<b>วิธีเล่นร่วมกับลูก:</b> เปิดเสียงพูดไว้ แล้วชวนลูกพูดตามและชี้สิ่งของจริง เช่น สีของเสื้อผ้า เสียงสัตว์ในนิทาน จำนวนช้อนบนโต๊ะ รูปทรงจานขนม อวัยวะบนใบหน้า รถบนถนน อากาศวันนี้ ของใช้ในบ้าน และเสียงเครื่องดนตรี',
+    skillList:[['เรียนรู้สี','แยกแยะและเรียกชื่อสีพื้นฐาน'],['เสียงสัตว์','ฟัง จำ และเชื่อมเสียงกับสัตว์'],['นับเลข 1–5','แตะนับทีละตัว เข้าใจจำนวน'],['รูปทรง','วงกลม สี่เหลี่ยม สามเหลี่ยม ดาว หัวใจ'],['ผลไม้ / ร่างกาย / ของใช้ในบ้าน','คำศัพท์รอบตัวในชีวิตประจำวัน'],['ยานพาหนะ / ธรรมชาติ','สังเกตสิ่งรอบตัวและธรรมชาติ'],['ตรงข้าม / อารมณ์','เข้าใจความหมายตรงข้ามและอารมณ์'],['เครื่องดนตรี','ฟังเสียง จำชื่อ และจับคู่เครื่องดนตรี'],['ตัวอักษร','รู้จักตัวอักษร ก–ฮ และ A–Z พร้อมคำตัวอย่าง'],['เงาและแยกประเภท','การสังเกต จำแนก และจัดกลุ่ม'],['จับคู่ภาพ','ความจำและการสังเกต'],['ระบายสีนิ้ว','กล้ามเนื้อมัดเล็กและการเคลื่อนไหว']],
     starsTotal:(n)=>'⭐ ดาวทั้งหมดของหนู: <b>'+n+'</b> ดวง (ไม่มีการลงโทษเมื่อตอบผิด)',
     resetStars:'🗑️ รีเซ็ตดาวทั้งหมด', resetDone:'รีเซ็ตดาวเรียบร้อยแล้วครับ ⭐',
     installTitle:'📲 ติดตั้งแอป “สวนเด็กน้อย”',
@@ -270,7 +313,7 @@ const L = {
   en: {
     speechLang:'en-US',
     docTitle:'Kids Fun Garden — Educational Games for Ages 2–3',
-    metaDesc:'Fun educational games for toddlers ages 2–3 in two languages, Thai and English: colors, animal sounds, counting, shapes, fruits, matching, body parts and finger painting — with spoken voice.',
+    metaDesc:'Fun educational games for toddlers ages 2–3 in two languages, Thai and English — 16 games: colors, animal sounds, counting, shapes, fruits, matching, body parts, finger painting, vehicles, nature, opposites, feelings, household items, musical instruments, letters, shadows and sorting, with spoken voice.',
     appName:'Kids Fun Garden',
     subtitle:'Educational games for little toddlers',
     ageBadge:'🧒 Ages 2–3  •  Easy to tap  •  Two languages: Thai / English',
@@ -280,16 +323,22 @@ const L = {
     parents:'⚙️ For Parents',
     hint:'👆 Tap a game to play — every game speaks aloud, so no reading is needed',
     chooseGame:'Choose a game', back:'Back to home', hearAgain:'Listen again', game:'Game', close:'Close',
-    parentNote:'<b>For parents:</b> This game set is designed for toddlers aged 2–3 — big buttons, easy tapping, no timers and no losing. Spoken voice in two languages (Thai / English) invites your child to listen and repeat. Wrong answers are never punished — the game gently teaches the right answer and invites another try. Stars add positive encouragement. Play together and point out real things around you — clothing colors, storybook animal sounds, spoon counts, plate shapes, and body parts — for the best language and learning development. 💛',
+    parentNote:'<b>For parents:</b> This set has 16 games designed for toddlers aged 2–3 — big buttons, easy tapping, no timers and no losing. Spoken voice in two languages (Thai / English) invites your child to listen and repeat. Wrong answers are never punished — the game gently teaches the right answer and invites another try. Stars add positive encouragement. Play together and point out real things around you — clothing colors, animals, vehicles on the road, today’s weather, household items, musical instrument sounds and more — for the best language and learning development. 💛',
     cards:{
       colors:['Colors','20 fun colors'], animals:['Animal Sounds','20 animal sounds'],
       count:['Counting 1–5','20 questions • tap & count'], shapes:['Shapes','20 shapes'],
       fruits:['Fruits Around Me','20 fruits'], memory:['Match the Picture','10 levels • starts with 1 pair'],
       body:['My Body','20 body parts'], paint:['Finger Painting','20 colors to paint'],
+      vehicles:['Vehicles','20 vehicles'], nature:['Weather & Nature','20 things in nature'],
+      opposites:['Opposites','20 opposite pairs'], feelings:['Feelings','20 feeling faces'],
+      home:['Around the House','20 household items'], music:['Musical Instruments','20 instruments • with sounds'],
+      letters:['Letters','A–Z • 26 letters'], shadow:['Shadows & Sorting','10 shadows + 10 sorting'],
     },
     games:{
       colors:'🎨 Colors', animals:'🐶 Animal Sounds', count:'🔢 Counting 1–5', shapes:'⭐ Shapes',
       fruits:'🍎 Fruits Around Me', memory:'🧠 Match the Picture', body:'👂 My Body', paint:'🖌️ Finger Painting',
+      vehicles:'🚗 Vehicles', nature:'🌦️ Weather & Nature', opposites:'🔄 Opposites', feelings:'😊 Feelings',
+      home:'🏠 Around the House', music:'🎺 Musical Instruments', letters:'🔤 Letters', shadow:'🧩 Shadows & Sorting',
     },
     praise:['Great job! 🎉','Excellent! ⭐','Wow, well done! 🌟','That\'s right! 💛','You are a superstar! 🎊'],
     tryAgain:'Try again',
@@ -306,8 +355,8 @@ const L = {
     voiceLabel:'🔊 Spoken voice (Thai / English)',
     musicLabel:'🎵 Music & sound effects',
     langRowLabel:'🌐 Language / ภาษา',
-    parentHow:'<b>How to play together:</b> Keep the voice on, invite your child to repeat the words and point to real things — clothing colors, animal sounds in storybooks, how many spoons on the table, the shape of a snack plate, and their own facial features.',
-    skillList:[['Colors','Tell colors apart and name basic colors'],['Animal Sounds','Listen, remember, and link sounds to animals'],['Counting 1–5','Tap-count one by one and understand quantities'],['Shapes','Circle, square, triangle, star, heart'],['Fruits / Body','Everyday vocabulary words'],['Match the Picture','Memory and observation'],['Finger Painting','Fine motor skills and hand–eye movement']],
+    parentHow:'<b>How to play together:</b> Keep the voice on, invite your child to repeat the words and point to real things — clothing colors, animals, vehicles on the road, today’s weather, household items, musical instruments and their own facial features.',
+    skillList:[['Colors','Tell colors apart and name basic colors'],['Animal Sounds','Listen, remember, and link sounds to animals'],['Counting 1–5','Tap-count one by one and understand quantities'],['Shapes','Circle, square, triangle, star, heart'],['Fruits / Body / Household','Everyday vocabulary words'],['Vehicles / Nature','Notice the world around us'],['Opposites / Feelings','Understand opposite words and feelings'],['Musical Instruments','Listen, name and match instruments'],['Letters','Recognize Thai ก–ฮ and English A–Z with example words'],['Shadows & Sorting','Observation, matching and categorizing'],['Match the Picture','Memory and observation'],['Finger Painting','Fine motor skills and hand–eye movement']],
     starsTotal:(n)=>'⭐ Total stars: <b>'+n+'</b> (wrong answers are never punished)',
     resetStars:'🗑️ Reset all stars', resetDone:'All stars have been reset ⭐',
     installTitle:'📲 Install the “Kids Fun Garden” app',
@@ -446,13 +495,23 @@ function serverSay(text, lang){
   return fetch(url, { cache: 'no-store' })
     .then(r => { if(!r.ok) throw new Error('say ' + r.status); });
 }
+/* ตัดอีโมจิ/รูปสัญลักษณ์ออกก่อนอ่านออกเสียง
+   (ไม่ให้โปรแกรมอ่านเสียงอ่านชื่อรูป เช่น ⭐ 🎈 🧠 🔊 ออกมาเป็นคำ) */
+const SPEECH_SYMBOLS = /[\u200B-\u200F\u202A-\u202E\u2060-\u206F\u2190-\u21FF\u2300-\u23FF\u2460-\u24FF\u25A0-\u27BF\u2900-\u297F\u2B00-\u2BFF\uFE00-\uFE0F\uFEFF\uFF00-\uFFEF]|[\u{1F000}-\u{1FAFF}]|[\u{E0020}-\u{E007F}]/gu;
+function speechSafe(text){
+  return String(text == null ? '' : text)
+    .replace(SPEECH_SYMBOLS, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 /* พูดข้อความ แล้วคืน Promise ที่ resolve(true) เมื่อพูดจบ,
    resolve(false) ถ้าถูกยกเลิก/มีเสียงใหม่มาแทน */
-function speak(text){
+function speak(rawText){
+  const text = speechSafe(rawText);
   state.currentPrompt = text;
   cancelSpeechWait();
   clearTimeout(speakTimer);
-  if(!state.speak) return Promise.resolve(false);
+  if(!text || !state.speak) return Promise.resolve(false);
   const lang = state.lang;
   const token = ++ttsToken;
   return new Promise(resolve => {
@@ -534,6 +593,252 @@ const sndPop   = (i=0) => { tone(500 + i*90, 0, .16, 'triangle'); tone(760 + i*9
 const sndHappy = () => { [523,659,784,1047].forEach((f,i)=>tone(f, i*.11, .24, 'triangle')); };
 const sndWin   = () => { [523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f, i*.13, .3, 'triangle')); };
 
+/* เครื่องดนตรี: เสียงเอฟเฟกต์สั้น ๆ สังเคราะห์ด้วย Web Audio (สำรองไว้ใช้เมื่อโหลดไฟล์เสียงจริงไม่ได้) */
+function toneSlide(f1, f2, t0, dur, type='sine', vol=.16){
+  if(!state.sound) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    const t = audioCtx.currentTime + t0;
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(Math.max(20, f1), t);
+    o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.001, vol), t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(audioCtx.destination);
+    o.start(t); o.stop(t + dur + 0.05);
+  }catch(e){}
+}
+function noiseHit(t0, dur, vol=.10, freq=3000, q=1){
+  if(!state.sound) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    const ctx = audioCtx, n = Math.max(1, Math.floor(ctx.sampleRate * dur));
+    const buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+    for(let i=0;i<n;i++) d[i] = (Math.random()*2 - 1) * (1 - i/n);
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const flt = ctx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = freq; flt.Q.value = q;
+    const g = ctx.createGain(); const t = ctx.currentTime + t0;
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(flt).connect(g).connect(ctx.destination);
+    src.start(t);
+  }catch(e){}
+}
+function playInstrumentSynth(id){
+  if(!state.sound) return;
+  const n = (f, t0, dur, type='triangle', vol=.14) => toneSlide(f, f, t0, dur, type, vol);
+  const seq = (notes, type='triangle', vol=.13) => notes.forEach((f, i) => n(f, i*.13, .34, type, vol));
+  switch(id){
+    case 'drum':
+      toneSlide(170, 55, 0, .24, 'sine', .32); noiseHit(0, .07, .11, 500, .8);
+      toneSlide(155, 52, .28, .22, 'sine', .26); noiseHit(.28, .06, .08, 420, .8);
+      break;
+    case 'piano':
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        n(f, i*.16, .46, 'triangle', .15); n(f/2, i*.16, .46, 'sine', .06);
+      });
+      break;
+    case 'guitar':
+      [329.63, 392.00, 493.88, 659.25].forEach((f, i) => {
+        n(f, i*.12, .52, 'triangle', .15); n(f*2, i*.12, .3, 'sine', .035);
+      });
+      break;
+    case 'violin':
+      toneSlide(440, 452, 0, .46, 'sawtooth', .075);
+      toneSlide(452, 440, .46, .48, 'sawtooth', .075);
+      n(880, 0, .94, 'sine', .05);
+      break;
+    case 'trumpet':
+      [261.63, 329.63, 392.00, 523.25].forEach((f, i) => n(f, i*.14, .24, 'sawtooth', .10));
+      break;
+    case 'saxophone':
+      [261.63, 311.13, 349.23, 392.00].forEach((f, i) => n(f, i*.2, .3, 'sawtooth', .09));
+      break;
+    case 'flute':
+      [783.99, 987.77, 1174.66].forEach((f, i) => n(f, i*.22, .36, 'sine', .14));
+      noiseHit(0, .24, .018, 3000, .7);
+      break;
+    case 'accordion':
+      [[261.63,329.63,392.00], [349.23,440.00,523.25]].forEach((chord, ci) => {
+        chord.forEach(f => { n(f, ci*.42, .42, 'sawtooth', .045); n(f, ci*.42, .42, 'triangle', .035); });
+      });
+      break;
+    case 'banjo':
+      [392.00, 587.33, 783.99, 987.77].forEach((f, i) => n(f, i*.09, .24, 'triangle', .14));
+      break;
+    case 'maracas':
+      [0,.18,.36,.54].forEach(t => noiseHit(t, .075, .12, 5200, .8));
+      break;
+    case 'harp':
+      [523.25, 659.25, 783.99, 987.77, 1046.5].forEach((f, i) => {
+        n(f, i*.09, .8, 'sine', .13); n(f, i*.09, .5, 'triangle', .04);
+      });
+      break;
+    case 'trombone':
+      toneSlide(146.83, 130.81, 0, .32, 'sawtooth', .11);
+      toneSlide(130.81, 110.00, .32, .34, 'sawtooth', .11);
+      toneSlide(110.00, 146.83, .66, .38, 'sawtooth', .11);
+      break;
+    case 'bell':
+      n(880, 0, .9, 'sine', .15); n(1318.51, 0, .7, 'sine', .09); n(1760, 0, .5, 'triangle', .05);
+      break;
+    case 'horn':
+      [261.63, 392.00, 523.25].forEach((f, i) => n(f, i*.26, .32, 'sawtooth', .10));
+      break;
+    case 'windchime':
+      [1318.51, 1567.98, 1760, 2093.00, 2637.02].forEach((f, i) => n(f, [0,.1,.21,.34,.48][i], .9, 'sine', .07));
+      break;
+    case 'ranat':
+      [523.25, 587.33, 659.25, 783.99, 880.00, 1046.5].forEach((f, i) => {
+        n(f, i*.11, .25, 'triangle', .12); noiseHit(i*.11, .03, .028, 2500, 1.5);
+      });
+      break;
+    case 'gong':
+      toneSlide(110, 98, 0, 1.4, 'sine', .24);
+      toneSlide(164.81, 155.56, 0, 1.2, 'sine', .11);
+      n(220, 0, 1.0, 'triangle', .06); n(329.63, 0, .7, 'sine', .04);
+      break;
+    case 'khim':
+      [659.25, 783.99, 987.77, 1318.51].forEach((f, i) => {
+        n(f, i*.12, .56, 'triangle', .11); n(f*2, i*.12, .35, 'sine', .035);
+      });
+      break;
+    case 'saw':
+      toneSlide(392, 440, 0, .34, 'sawtooth', .085);
+      toneSlide(440, 523.25, .34, .3, 'sawtooth', .085);
+      toneSlide(523.25, 392, .64, .44, 'sawtooth', .085);
+      break;
+    case 'ching':
+      n(1760, 0, .45, 'triangle', .09); n(2093, .04, .4, 'sine', .08); n(2637, .08, .35, 'sine', .06);
+      noiseHit(0, .06, .08, 5000, 2);
+      break;
+    default: seq([523.25, 659.25, 783.99]);
+  }
+}
+
+/* ===== เสียงเครื่องดนตรีจากไฟล์บันทึกจริง (โฟลเดอร์ sounds/) =====
+   - FluidR3_GM SoundFont (CC BY-SA 3.0, Frank Wen / gleitz/midi-js-soundfonts)
+   - มาราคัส (Public Domain) และฉิ่ง (CC BY-SA 4.0, Why? I Ask) จาก Wikimedia Commons
+   ดูรายละเอียดลิขสิทธิ์ใน sounds/CREDITS.txt — ถ้าโหลดไฟล์ไม่ได้จะถอยไปใช้เสียงสังเคราะห์เดิม
+   steps: [note, at(วินาที), hold(วินาที), vol(0-1), from(ข้ามช่วงต้นไฟล์ไปกี่วินาที)] */
+const INSTR_SND = {
+  drum:      { steps: [['C4',0,.55], ['C4',.24,.55], ['C3',.48,.9,1.0]] },
+  piano:     { steps: [['C4',0,.55,.85], ['E4',.16,.6,.82], ['G4',.32,.65,.8], ['C5',.48,1.05,.9]] },
+  guitar:    { steps: [['C4',0,.5,.85], ['E4',.14,.5,.82], ['G4',.28,.55,.8], ['C5',.42,1.0,.9]] },
+  violin:    { steps: [['A4',0,.55,.8], ['C5',.44,1.1,.88]] },
+  trumpet:   { steps: [['C4',0,.24,.85], ['E4',.18,.24,.82], ['G4',.36,.24,.8], ['C5',.54,.6,.9]] },
+  saxophone: { steps: [['C4',0,.45,.8], ['E4',.2,.45,.8], ['G4',.4,.5,.82], ['C5',.6,.85,.88]] },
+  flute:     { steps: [['C5',0,.42,.85], ['E5',.2,.42,.82], ['G5',.4,.48,.82], ['C6',.6,.85,.88]] },
+  accordion: { steps: [['C4',0,.5,.78], ['E4',.24,.5,.76], ['G4',.48,.55,.76], ['C5',.72,.9,.85]] },
+  banjo:     { steps: [['G4',0,.3,.9], ['B4',.11,.3,.86], ['D5',.22,.3,.84], ['G5',.33,.6,.9]] },
+  maracas:   { steps: [['',0,1.2,.95]] },
+  harp:      { steps: [['C4',0,.65,.8], ['E4',.1,.65,.78], ['G4',.2,.7,.76], ['C5',.3,.75,.78], ['E5',.4,1.0,.84]] },
+  trombone:  { steps: [['F3',0,.42,.85], ['E3',.32,.42,.85], ['D3',.64,.75,.9]] },
+  bell:      { steps: [['E4',0,.75,.8], ['C4',.42,1.2,.9]] },
+  horn:      { steps: [['C4',0,.6,.8,.2], ['E4',.3,.6,.8,.2], ['G4',.6,.95,.88,.2]] },
+  windchime: { steps: [['C6',0,.6,.7], ['D6',.11,.6,.62], ['E6',.22,.6,.62], ['G6',.34,.65,.6], ['C7',.48,.85,.62]] },
+  ranat:     { steps: [['C5',0,.3,.9], ['D5',.1,.3,.86], ['E5',.2,.3,.84], ['G5',.3,.3,.82], ['A5',.4,.3,.8], ['C6',.5,.7,.88]] },
+  gong:      { steps: [['C2',0,1.85,.85], ['C3',.03,1.8,.8]] },
+  khim:      { steps: [['C5',0,.65,.85], ['E5',.11,.65,.8], ['G5',.22,.7,.8], ['C6',.33,1.05,.88]] },
+  saw:       { steps: [['A4',0,.55,.8], ['C5',.45,1.1,.88]] },
+  ching:     { steps: [['',0,.38,.72], ['',.13,1.1,.9]] },
+};
+const instrBufs = {}, instrLoads = {};
+function instrFile(id, note){ return 'sounds/' + id + (note ? '_' + note : '') + '.mp3'; }
+function instrCfgEntries(id){
+  const cfg = INSTR_SND[id]; if(!cfg) return [];
+  const need = {};
+  cfg.steps.forEach(st => {
+    const note = st[0] || '', from = st[4] || 0, hold = st[2] || 0;
+    const key = id + '\u0000' + note;
+    need[key] = Math.max(need[key] || 0, from + hold + .06);
+  });
+  return Object.keys(need).map(k => {
+    const p = k.split('\u0000');
+    return {id: p[0], note: p[1], need: need[k]};
+  });
+}
+function loadInstrBuffer(id, note, need){
+  const file = instrFile(id, note);
+  if(instrBufs[file]) return Promise.resolve(instrBufs[file]);
+  if(instrLoads[file]) return instrLoads[file];
+  instrLoads[file] = (async () => {
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended') audioCtx.resume();
+    const res = await fetch(file);
+    if(!res.ok) throw new Error('http ' + res.status);
+    const ab = await res.arrayBuffer();
+    const decoded = await new Promise((ok, err) => audioCtx.decodeAudioData(ab, ok, err));
+    /* ตัดเฉพาะช่วงที่ต้องใช้ (ประหยัดแรม) แล้ว normalize ระดับเสียงให้เท่ากันทุกชิ้น */
+    const frames = Math.max(1, Math.min(decoded.length, Math.ceil((need || decoded.duration) * decoded.sampleRate)));
+    const buf = audioCtx.createBuffer(decoded.numberOfChannels, frames, decoded.sampleRate);
+    let peak = 0;
+    for(let c = 0; c < decoded.numberOfChannels; c++){
+      const src = decoded.getChannelData(c), dst = buf.getChannelData(c);
+      for(let i = 0; i < frames; i++){
+        dst[i] = src[i];
+        if((i & 7) === 0){ const v = Math.abs(src[i]); if(v > peak) peak = v; }
+      }
+    }
+    const entry = {buf, norm: peak > 0.0005 ? Math.min(12, 0.85 / peak) : 1};
+    instrBufs[file] = entry;
+    return entry;
+  })().catch(err => { delete instrLoads[file]; throw err; });
+  return instrLoads[file];
+}
+function ensureInstrument(id){
+  return Promise.all(instrCfgEntries(id).map(e =>
+    loadInstrBuffer(e.id, e.note, e.need).catch(() => null)
+  )).then(list => list.every(Boolean));
+}
+function instrSoundMs(id){
+  const cfg = INSTR_SND[id]; if(!cfg) return 1000;
+  const end = Math.max.apply(null, cfg.steps.map(st => (st[1] || 0) + (st[2] || 0)));
+  return Math.max(900, Math.min(2000, Math.round(end * 1000) + 180));
+}
+function scheduleInstrument(id){
+  if(!state.sound || !audioCtx) return false;
+  const cfg = INSTR_SND[id]; if(!cfg) return false;
+  const t = audioCtx.currentTime + 0.03;
+  let started = false;
+  cfg.steps.forEach(st => {
+    const note = st[0] || '', at = st[1] || 0, from = st[4] || 0, vol = st[3] == null ? 1 : st[3];
+    const entry = instrBufs[instrFile(id, note)]; if(!entry) return;
+    const dur = Math.max(.06, (st[2] || .4) - from);
+    const src = audioCtx.createBufferSource(), g = audioCtx.createGain();
+    src.buffer = entry.buf;
+    const v = Math.max(.0005, .6 * vol * entry.norm);
+    const t0 = t + at, t1 = t0 + dur;
+    const att = Math.min(.012, dur * .25), rel = Math.min(.16, dur * .5);
+    g.gain.setValueAtTime(.0001, t0);
+    g.gain.exponentialRampToValueAtTime(v, t0 + att);
+    g.gain.setValueAtTime(v, Math.max(t0 + att + .001, t1 - rel));
+    g.gain.exponentialRampToValueAtTime(.0001, t1);
+    src.connect(g); g.connect(audioCtx.destination);
+    const offset = Math.min(from, Math.max(0, entry.buf.duration - .02));
+    src.start(t0, offset, Math.min(dur + .03, Math.max(.03, entry.buf.duration - offset)));
+    started = true;
+  });
+  return started;
+}
+/* เล่นเสียงเครื่องดนตรี: ใช้ไฟล์เสียงจริงก่อน ถ้ายังโหลดไม่เสร็จจะโหลดแล้วเล่นให้ทันที */
+function playInstrument(id){
+  if(!state.sound) return;
+  if(!INSTR_SND[id]){ playInstrumentSynth(id); return; }
+  if(instrCfgEntries(id).every(e => instrBufs[instrFile(e.id, e.note)])){
+    scheduleInstrument(id);
+    return;
+  }
+  ensureInstrument(id).then(ok => {
+    if(!state.sound) return;
+    if(!ok || scheduleInstrument(id) === false) playInstrumentSynth(id);
+  }).catch(() => { if(state.sound) playInstrumentSynth(id); });
+}
+
 function burstStars(x, y){
   for(let i=0;i<14;i++){
     const s = document.createElement('span');
@@ -580,6 +885,22 @@ const COLORS = [
   {th:'ม่วงแดง',    en:'magenta',    hex:'#D6336C', emoji:'🌺'},
   {th:'เขียวมะกอก', en:'olive green',hex:'#8A9A3B', emoji:'🌿'},
 ];
+/* เสียงร้องสัตว์: ตรวจทานกับพจนานุกรม/Wiktionary (IPA) และทดสอบเสียง Edge Neural TTS
+   ไทย (ราชบัณฑิตฯ ผ่าน Longdo + Wiktionary):
+   - สิงโต/เสือ "โฮก โฮก" (อาการคำรามของเสือ), หมี "คำราม"
+   - ลิง "เจี๊ยก เจี๊ยก" (เสียงร้องของลิง), หนู "จิ๊ด จิ๊ด"
+   - ปลา "ปุด ปุด" (เสียงฟองน้ำ/น้ำเดือด), งู "ฟู่ ฟู่" (เสียงขู่/เปล่งลม), ช้าง "แปร๋ แปร๋" (เสียงช้างร้อง)
+   - หมาป่า "หอน" (ร้องเสียงยาวโหยหวน)
+   อังกฤษ (IPA จาก Wiktionary/CMUdict):
+   - woof /wʊf/, meow /miˈaʊ/, moo /muː/, quack /kwæk/, ribbit /ˈrɪbɪt/, oink /ɔɪŋk/
+   - tweet /twiːt/, roar /rɔːr/, ooh /uː/, aah /ɑː/ (เหมือน ah แต่ยืดเสียง), glub /ɡlʌb/ (เสียงฟองใต้น้ำ)
+   - toot /tuːt/, neigh /neɪ/, baa /bɑː/ หรือ /bæ/, cluck /klʌk/, squeak /skwiːk/
+   - growl /ɡraʊl/, buzz /bʌz/, hiss /hɪs/, howl /haʊl/
+   หมายเหตุ:
+   - ลิงใช้ "ooh ooh aah aah" เพราะ "oo" มีอีกความหมายที่อ่านว่า /oʊ/ (oh) ทำให้เสียงเพี้ยน
+   - ปลาใช้ "glub glub" (Wiktionary: เสียงฟองใต้น้ำ) ชัดกว่าคำว่า "blub" ที่มักหมายถึงเสียงร้องไห้
+   - สิงโต/เสือใช้ "roar roar" เหมือนกัน เกมจะไม่สุ่มทั้งสองตัวมาเป็นตัวเลือกในข้อเดียวกัน
+   - เกมเสียงสัตว์จะไม่ให้ตัวเลือกที่มีเสียงซ้ำกับเป้าหมาย (เทียบเสียงในภาษาที่กำลังเล่น และตัดคำซ้ำ) */
 const ANIMALS = [
   {emoji:'🐶', th:'หมา',     en:'dog',     soundTh:'โฮ่ง โฮ่ง',      soundEn:'woof woof'},
   {emoji:'🐱', th:'แมว',     en:'cat',     soundTh:'เหมียว เหมียว',  soundEn:'meow meow'},
@@ -588,19 +909,19 @@ const ANIMALS = [
   {emoji:'🐸', th:'กบ',      en:'frog',    soundTh:'อ๊บ อ๊บ',        soundEn:'ribbit ribbit'},
   {emoji:'🐷', th:'หมู',      en:'pig',     soundTh:'อู๊ด อู๊ด',      soundEn:'oink oink'},
   {emoji:'🐦', th:'นก',      en:'bird',    soundTh:'จิ๊บ จิ๊บ',      soundEn:'tweet tweet'},
-  {emoji:'🦁', th:'สิงโต',    en:'lion',    soundTh:'โฮกกก',          soundEn:'roar'},
-  {emoji:'🐵', th:'ลิง',      en:'monkey',  soundTh:'จ๊าก จ๊าก',      soundEn:'oo oo ah ah'},
-  {emoji:'🐟', th:'ปลา',     en:'fish',    soundTh:'บลู่ บลู่',       soundEn:'blub blub'},
-  {emoji:'🐘', th:'ช้าง',     en:'elephant',soundTh:'แปร๋น แปร๋น',    soundEn:'toot toot'},
+  {emoji:'🦁', th:'สิงโต',    en:'lion',    soundTh:'โฮก โฮก',        soundEn:'roar roar'},
+  {emoji:'🐵', th:'ลิง',      en:'monkey',  soundTh:'เจี๊ยก เจี๊ยก',  soundEn:'ooh ooh aah aah'},
+  {emoji:'🐟', th:'ปลา',     en:'fish',    soundTh:'ปุด ปุด',        soundEn:'glub glub'},
+  {emoji:'🐘', th:'ช้าง',     en:'elephant',soundTh:'แปร๋ แปร๋',      soundEn:'toot toot'},
   {emoji:'🐴', th:'ม้า',      en:'horse',   soundTh:'ฮี้ ฮี้',         soundEn:'neigh neigh'},
   {emoji:'🐑', th:'แกะ',     en:'sheep',   soundTh:'แบ๊ แบ๊',         soundEn:'baa baa'},
   {emoji:'🐔', th:'ไก่',      en:'chicken', soundTh:'กุ๊ก กุ๊ก',       soundEn:'cluck cluck'},
-  {emoji:'🐭', th:'หนู',      en:'mouse',   soundTh:'เจี๊ยบ เจี๊ยบ',   soundEn:'squeak squeak'},
+  {emoji:'🐭', th:'หนู',      en:'mouse',   soundTh:'จิ๊ด จิ๊ด',       soundEn:'squeak squeak'},
   {emoji:'🐻', th:'หมี',      en:'bear',    soundTh:'คำราม',          soundEn:'growl growl'},
   {emoji:'🐯', th:'เสือ',     en:'tiger',   soundTh:'โฮก โฮก',        soundEn:'roar roar'},
   {emoji:'🐝', th:'ผึ้ง',     en:'bee',     soundTh:'หึ่ง หึ่ง',       soundEn:'buzz buzz'},
-  {emoji:'🐍', th:'งู',      en:'snake',   soundTh:'ซู่ ซู่',          soundEn:'hiss hiss'},
-  {emoji:'🐺', th:'หมาป่า',   en:'wolf',    soundTh:'โฮว์ โฮว์',      soundEn:'howl howl'},
+  {emoji:'🐍', th:'งู',      en:'snake',   soundTh:'ฟู่ ฟู่',          soundEn:'hiss hiss'},
+  {emoji:'🐺', th:'หมาป่า',   en:'wolf',    soundTh:'หอน',            soundEn:'howl howl'},
 ];
 const FRUITS = [
   {emoji:'🍎', th:'แอปเปิ้ล',      en:'apple'},
@@ -668,6 +989,280 @@ const BODY = [
   {emoji:'🧍', th:'ตัว',       en:'body'},
   {emoji:'🧎', th:'เข่า',      en:'knee'},
 ];
+/* ================= ข้อมูลเกมใหม่ 8 เกม (20 รายการ/ข้อ, สองภาษา) ================= */
+const VEHICLES = [
+  {emoji:'🚗', th:'รถยนต์',      en:'car'},
+  {emoji:'🚌', th:'รถบัส',       en:'bus'},
+  {emoji:'🚂', th:'รถไฟ',        en:'train'},
+  {emoji:'🚊', th:'รถราง',       en:'tram'},
+  {emoji:'✈️', th:'เครื่องบิน',   en:'airplane'},
+  {emoji:'🚁', th:'เฮลิคอปเตอร์', en:'helicopter'},
+  {emoji:'🚢', th:'เรือใหญ่',     en:'ship'},
+  {emoji:'⛵', th:'เรือใบ',       en:'sailboat'},
+  {emoji:'🚤', th:'เรือเร็ว',     en:'speedboat'},
+  {emoji:'🏍️', th:'มอเตอร์ไซค์', en:'motorcycle'},
+  {emoji:'🚲', th:'จักรยาน',      en:'bicycle'},
+  {emoji:'🚚', th:'รถบรรทุก',     en:'truck'},
+  {emoji:'🚑', th:'รถพยาบาล',    en:'ambulance'},
+  {emoji:'🚒', th:'รถดับเพลิง',   en:'fire engine'},
+  {emoji:'🚜', th:'รถแทรกเตอร์',  en:'tractor'},
+  {emoji:'🚕', th:'แท็กซี่',       en:'taxi'},
+  {emoji:'🛴', th:'สกู๊ตเตอร์',    en:'scooter'},
+  {emoji:'🚐', th:'รถตู้',        en:'van'},
+  {emoji:'🛺', th:'รถตุ๊กตุ๊ก',    en:'tuk tuk'},
+  {emoji:'🚀', th:'จรวด',         en:'rocket'},
+];
+
+const NATURE = [
+  {emoji:'🌧️', th:'ฝน',        en:'rain'},
+  {emoji:'☀️', th:'แดด',        en:'sun'},
+  {emoji:'☁️', th:'เมฆ',        en:'cloud'},
+  {emoji:'💨', th:'ลม',         en:'wind'},
+  {emoji:'⛈️', th:'ฟ้าร้อง',     en:'thunder'},
+  {emoji:'⚡', th:'ฟ้าผ่า',      en:'lightning'},
+  {emoji:'🌈', th:'รุ้ง',        en:'rainbow'},
+  {emoji:'❄️', th:'หิมะ',        en:'snow'},
+  {emoji:'🌞', th:'กลางวัน',     en:'daytime'},
+  {emoji:'🌃', th:'กลางคืน',     en:'nighttime'},
+  {emoji:'🌳', th:'ต้นไม้',       en:'tree'},
+  {emoji:'🌸', th:'ดอกไม้',      en:'flower'},
+  {emoji:'🍃', th:'ใบไม้',       en:'leaf'},
+  {emoji:'🌊', th:'ทะเล',        en:'sea'},
+  {emoji:'🏔️', th:'ภูเขา',       en:'mountain'},
+  {emoji:'🔥', th:'ไฟ',          en:'fire'},
+  {emoji:'🌫️', th:'หมอก',        en:'fog'},
+  {emoji:'🌱', th:'ต้นกล้า',      en:'sprout'},
+  {emoji:'🌍', th:'โลก',         en:'earth'},
+  {emoji:'🌕', th:'พระจันทร์',    en:'moon'},
+];
+
+/* 20 คู่ตรงข้าม = 40 คำ (ใช้สุ่มด้านที่จะถามและหาคู่ตรงข้ามในแต่ละข้อ) */
+const OPPOSITES = [
+  {a:{emoji:'🐘', th:'ใหญ่', en:'big'},          b:{emoji:'🐜', th:'เล็ก', en:'small'}},
+  {a:{emoji:'🔥', th:'ร้อน', en:'hot'},           b:{emoji:'🧊', th:'เย็น', en:'cold'}},
+  {a:{emoji:'🏎️', th:'เร็ว', en:'fast'},          b:{emoji:'🐢', th:'ช้า', en:'slow'}},
+  {a:{emoji:'⬆️', th:'ขึ้น', en:'up'},            b:{emoji:'⬇️', th:'ลง', en:'down'}},
+  {a:{emoji:'🔓', th:'เปิด', en:'open'},          b:{emoji:'🔒', th:'ปิด', en:'closed'}},
+  {a:{emoji:'💦', th:'เปียก', en:'wet'},          b:{emoji:'🏜️', th:'แห้ง', en:'dry'}},
+  {a:{emoji:'🔊', th:'ดัง', en:'loud'},           b:{emoji:'🤫', th:'เงียบ', en:'quiet'}},
+  {a:{emoji:'🪨', th:'แข็ง', en:'hard'},          b:{emoji:'🧸', th:'นุ่ม', en:'soft'}},
+  {a:{emoji:'🦒', th:'สูง', en:'tall'},           b:{emoji:'🐧', th:'เตี้ย', en:'short'}},
+  {a:{emoji:'🚛', th:'หนัก', en:'heavy'},         b:{emoji:'🪶', th:'เบา', en:'light'}},
+  {a:{emoji:'🌞', th:'กลางวัน', en:'day'},         b:{emoji:'🌙', th:'กลางคืน', en:'night'}},
+  {a:{emoji:'👈', th:'ซ้าย', en:'left'},          b:{emoji:'👉', th:'ขวา', en:'right'}},
+  {a:{emoji:'🌑', th:'มืด', en:'dark'},           b:{emoji:'💡', th:'สว่าง', en:'bright'}},
+  {a:{emoji:'🍬', th:'หวาน', en:'sweet'},         b:{emoji:'🍋', th:'เปรี้ยว', en:'sour'}},
+  {a:{emoji:'🛑', th:'หยุด', en:'stop'},          b:{emoji:'🟢', th:'ไป', en:'go'}},
+  {a:{emoji:'👦', th:'เด็กผู้ชาย', en:'boy'},      b:{emoji:'👧', th:'เด็กผู้หญิง', en:'girl'}},
+  {a:{emoji:'👴', th:'แก่', en:'old'},            b:{emoji:'👶', th:'เด็ก', en:'young'}},
+  {a:{emoji:'🍎🍎🍎', th:'มาก', en:'many', multi:true}, b:{emoji:'🍎', th:'น้อย', en:'few'}},
+  {a:{emoji:'😴', th:'หลับ', en:'asleep'},        b:{emoji:'👀', th:'ตื่น', en:'awake'}},
+  {a:{emoji:'😊', th:'มีความสุข', en:'happy'},     b:{emoji:'😢', th:'เสียใจ', en:'sad'}},
+];
+const OPPOSITE_ITEMS = OPPOSITES.flatMap((p, i) => [
+  {...p.a, pair:i, side:'a'}, {...p.b, pair:i, side:'b'},
+]);
+/* คู่คำที่อยู่ใกล้ความหมายกัน (เช่น กลางวัน/กลางคืน กับ มืด/สว่าง, ใหญ่/เล็ก กับ สูง/เตี้ย/มาก/น้อย,
+   ดัง/เงียบ กับ หนัก/เบา ที่ "เบา" ก็หมายถึงเสียงเบาได้) — ไม่ใช้เป็นตัวลวงปนกัน จะได้ไม่มีคำตอบกำกวม
+   ดัชนีอ้างอิงลำดับใน OPPOSITES ด้านบน */
+const OPP_NEAR = {
+  0:[8,17], 8:[0,17,3], 17:[0,8], 3:[8],
+  10:[12,18], 12:[10,18], 18:[10,12],
+  6:[9], 9:[6],
+};
+
+const FEELINGS = [
+  {emoji:'😊', th:'มีความสุข',   en:'happy'},
+  {emoji:'😢', th:'เสียใจ',      en:'sad'},
+  {emoji:'😠', th:'โกรธ',        en:'angry'},
+  {emoji:'😨', th:'กลัว',        en:'scared'},
+  {emoji:'😮', th:'ประหลาดใจ',   en:'surprised'},
+  {emoji:'😴', th:'ง่วงนอน',     en:'sleepy'},
+  {emoji:'🤤', th:'หิว',         en:'hungry'},
+  {emoji:'🥱', th:'เหนื่อย',     en:'tired'},
+  {emoji:'🥰', th:'อบอุ่นใจ',     en:'feeling loved'},
+  {emoji:'😂', th:'กำลังหัวเราะ', en:'laughing'},
+  {emoji:'😳', th:'เขิน',         en:'shy'},
+  {emoji:'🤔', th:'กำลังคิด',     en:'thinking'},
+  {emoji:'😭', th:'ร้องไห้',      en:'crying'},
+  {emoji:'😌', th:'สงบใจ',       en:'calm'},
+  {emoji:'🤩', th:'ตื่นเต้น',      en:'excited'},
+  {emoji:'😐', th:'เบื่อ',        en:'bored'},
+  {emoji:'🤒', th:'ไม่สบาย',      en:'sick'},
+  {emoji:'😔', th:'เหงา',        en:'lonely'},
+  {emoji:'🥺', th:'กำลังขอโทษ',   en:'saying sorry'},
+  {emoji:'😜', th:'ซน',          en:'playful'},
+];
+
+const HOME_ITEMS = [
+  {emoji:'🛏️', th:'เตียง',       en:'bed'},
+  {emoji:'🪑', th:'เก้าอี้',       en:'chair'},
+  {emoji:'🚪', th:'ประตู',       en:'door'},
+  {emoji:'🪟', th:'หน้าต่าง',     en:'window'},
+  {emoji:'🪞', th:'กระจก',       en:'mirror'},
+  {emoji:'🛋️', th:'โซฟา',        en:'sofa'},
+  {emoji:'🕰️', th:'นาฬิกา',      en:'clock'},
+  {emoji:'💡', th:'โคมไฟ',       en:'lamp'},
+  {emoji:'🥄', th:'ช้อน',        en:'spoon'},
+  {emoji:'🍴', th:'ส้อม',        en:'fork'},
+  {emoji:'🍽️', th:'จาน',         en:'plate'},
+  {emoji:'🥛', th:'แก้วน้ำ',      en:'glass'},
+  {emoji:'🍳', th:'กระทะ',       en:'frying pan'},
+  {emoji:'🫖', th:'กาต้มน้ำ',     en:'kettle'},
+  {emoji:'🧼', th:'สบู่',         en:'soap'},
+  {emoji:'🪥', th:'แปรงสีฟัน',    en:'toothbrush'},
+  {emoji:'🧹', th:'ไม้กวาด',      en:'broom'},
+  {emoji:'🧸', th:'ตุ๊กตา',       en:'teddy bear'},
+  {emoji:'🔑', th:'กุญแจ',       en:'key'},
+  {emoji:'☂️', th:'ร่ม',          en:'umbrella'},
+];
+
+/* เครื่องดนตรี 20 ชนิด: ไอคอนวาดเองด้วย SVG (เห็นชัดทุกเครื่อง และไม่พึ่งอีโมจิรุ่นใหม่)
+   เสียงเอฟเฟกต์สังเคราะห์ด้วย Web Audio ชั่วคราว (ไม่ต้องโหลดไฟล์เพิ่ม) */
+const MUSIC_SVG = {
+  drum: `<svg class="music-svg" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="79" rx="33" ry="7" fill="#000" opacity=".12"/><path d="M16 34 V70 C16 82 84 82 84 70 V34Z" fill="#FF6B6B"/><path d="M16 44 L27 36 L37 54 L47 38 L57 56 L67 38 L75 52 L84 42 V50 L75 60 L67 46 L57 62 L47 46 L37 62 L27 44 L16 50Z" fill="#FFD43B" opacity=".92"/><ellipse cx="50" cy="34" rx="34" ry="12" fill="#FFE3E3" stroke="#C92A2A" stroke-width="4"/><line x1="24" y1="12" x2="41" y2="28" stroke="#8B5A2B" stroke-width="5" stroke-linecap="round"/><line x1="76" y1="12" x2="59" y2="28" stroke="#8B5A2B" stroke-width="5" stroke-linecap="round"/><circle cx="23" cy="11" r="4" fill="#8B5A2B"/><circle cx="77" cy="11" r="4" fill="#8B5A2B"/></svg>`,
+  piano: `<svg class="music-svg" viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="28" width="84" height="52" rx="12" fill="#5F3DC4"/><rect x="8" y="24" width="84" height="12" rx="6" fill="#4C2FB0"/><rect x="15" y="42" width="70" height="32" rx="4" fill="#FFF"/><path d="M28 42 V74 M41 42 V74 M54 42 V74 M67 42 V74 M80 42 V74" stroke="#D0BFFF" stroke-width="1.6"/><g fill="#343A40"><rect x="24" y="42" width="7" height="19" rx="1.5"/><rect x="36" y="42" width="7" height="19" rx="1.5"/><rect x="52" y="42" width="7" height="19" rx="1.5"/><rect x="64" y="42" width="7" height="19" rx="1.5"/><rect x="76" y="42" width="7" height="19" rx="1.5"/></g><circle cx="50" cy="34" r="2.5" fill="#FFD43B"/></svg>`,
+  guitar: `<svg class="music-svg" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-22 50 52)"><rect x="45" y="6" width="10" height="52" rx="4" fill="#8B5A2B"/><rect x="40" y="2" width="20" height="13" rx="5" fill="#5C3A1E"/><circle cx="44" cy="18" r="2.5" fill="#FFD43B"/><circle cx="56" cy="18" r="2.5" fill="#FFD43B"/><circle cx="50" cy="48" r="17" fill="#FF922B"/><circle cx="50" cy="66" r="23" fill="#FF922B"/><circle cx="50" cy="62" r="9" fill="#5C3A1E"/><circle cx="50" cy="62" r="6" fill="#FFE8CC"/><rect x="37" y="75" width="26" height="6" rx="3" fill="#5C3A1E"/><path d="M47 20 V74 M50 20 V74 M53 20 V74" stroke="#FFF3BF" stroke-width="1.2"/><path d="M40 40 H60" stroke="#FFD43B" stroke-width="3" opacity=".8"/></g></svg>`,
+  violin: `<svg class="music-svg" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-20 50 52)"><rect x="46" y="10" width="8" height="36" rx="3" fill="#6B3E1D"/><circle cx="50" cy="9" r="7" fill="#B5651D"/><circle cx="50" cy="9" r="3" fill="#FFF3BF"/><path d="M42 34 C30 34 26 46 35 53 C22 58 22 78 36 84 C42 87 46 88 50 88 C54 88 58 87 64 84 C78 78 78 58 65 53 C74 46 70 34 58 34 C57 28 53 25 50 25 C47 25 43 28 42 34Z" fill="#B5651D"/><path d="M36 44 C39 50 39 58 36 64 M64 44 C61 50 61 58 64 64" stroke="#5C3A1E" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="37" y="69" width="26" height="5" rx="2.5" fill="#5C3A1E"/><path d="M48 18 V86 M50 18 V86 M52 18 V86" stroke="#FFF3BF" stroke-width="1.2"/><line x1="18" y1="72" x2="88" y2="24" stroke="#FFD43B" stroke-width="3.5" stroke-linecap="round"/><line x1="18" y1="72" x2="88" y2="24" stroke="#F08C00" stroke-width="1.2" stroke-linecap="round"/></g></svg>`,
+  trumpet: `<svg class="music-svg" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-8 50 52)"><rect x="6" y="45" width="10" height="10" rx="4" fill="#E67700"/><rect x="14" y="47" width="46" height="7" rx="3" fill="#FCC419"/><path d="M56 44 L76 28 Q96 46 90 66 Q88 74 76 66 L56 56Z" fill="#FFD43B" stroke="#E67700" stroke-width="3" stroke-linejoin="round"/><path d="M26 54 V68 Q40 76 52 68 V54" fill="none" stroke="#FCC419" stroke-width="5" stroke-linecap="round"/><g fill="#E67700"><rect x="25" y="36" width="6" height="24" rx="3"/><rect x="35" y="36" width="6" height="24" rx="3"/><rect x="45" y="36" width="6" height="24" rx="3"/></g><g fill="#FFE066"><circle cx="28" cy="34" r="4"/><circle cx="38" cy="34" r="4"/><circle cx="48" cy="34" r="4"/></g></g></svg>`,
+  saxophone: `<svg class="music-svg" viewBox="0 0 100 100" aria-hidden="true"><path d="M30 12 L46 21 C58 28 46 36 52 44 L64 68 C72 84 90 80 90 62 V48" fill="none" stroke="#FCC419" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M82 50 L98 26 L96 58 Z" fill="#FFD43B" stroke="#E67700" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 12 L23 8" stroke="#343A40" stroke-width="7" stroke-linecap="round"/><g fill="#E67700"><circle cx="53" cy="49" r="4"/><circle cx="59" cy="61" r="4"/><circle cx="66" cy="72" r="4"/></g><g fill="#FFF3BF"><circle cx="47" cy="36" r="3"/><circle cx="53" cy="49" r="2"/><circle cx="59" cy="61" r="2"/><circle cx="66" cy="72" r="2"/></g></svg>`,
+  flute: `<svg class="music-svg" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-25 50 50)"><rect x="8" y="42" width="84" height="16" rx="8" fill="#E9B872" stroke="#B07A32" stroke-width="3"/><path d="M20 42 V58 M74 42 V58" stroke="#B07A32" stroke-width="2.5"/><g fill="#7A4A16"><circle cx="34" cy="50" r="3.2"/><circle cx="44" cy="50" r="3.2"/><circle cx="54" cy="50" r="3.2"/><circle cx="64" cy="50" r="3.2"/></g><circle cx="82" cy="49" r="4" fill="#C92A2A"/><path d="M84 52 Q94 62 88 74 M86 54 Q98 68 92 80" stroke="#E03131" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>`,
+  accordion: `<svg class="music-svg" viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="30" width="26" height="46" rx="7" fill="#4EA8FF"/><rect x="66" y="30" width="26" height="46" rx="7" fill="#4EA8FF"/><path d="M34 32 L44 40 L34 48 L44 56 L34 64 L44 72 L34 78 H66 L56 72 L66 64 L56 56 L66 48 L56 40 L66 32Z" fill="#FFD43B" stroke="#E67700" stroke-width="2.5" stroke-linejoin="round"/><g fill="#FFF"><circle cx="16" cy="42" r="3"/><circle cx="16" cy="52" r="3"/><circle cx="16" cy="62" r="3"/><circle cx="24" cy="47" r="3"/><circle cx="24" cy="57" r="3"/></g><g fill="#343A40"><rect x="76" y="38" width="4" height="12" rx="2"/><rect x="82" y="38" width="4" height="12" rx="2"/><rect x="76" y="56" width="4" height="12" rx="2"/><rect x="82" y="56" width="4" height="12" rx="2"/></g></svg>`,
+  banjo: `<svg class="music-svg" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-18 50 52)"><rect x="46" y="8" width="8" height="48" rx="3" fill="#8B5A2B"/><rect x="41" y="5" width="18" height="12" rx="4" fill="#5C3A1E"/><circle cx="45" cy="18" r="2.2" fill="#FFD43B"/><circle cx="55" cy="18" r="2.2" fill="#FFD43B"/><circle cx="50" cy="64" r="25" fill="#FFF3BF" stroke="#B07A32" stroke-width="4"/><circle cx="50" cy="64" r="18" fill="#F8F0E3" stroke="#D9B382" stroke-width="2"/><circle cx="50" cy="64" r="6" fill="#5C3A1E"/><rect x="37" y="80" width="26" height="5" rx="2.5" fill="#5C3A1E"/><path d="M48 18 V86 M50 18 V86 M52 18 V86" stroke="#D9B382" stroke-width="1.2"/></g></svg>`,
+  maracas: `<svg class="music-svg" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-25 34 55)"><rect x="29" y="56" width="10" height="32" rx="5" fill="#8B5A2B"/><ellipse cx="34" cy="42" rx="18" ry="23" fill="#FF6B9D"/><path d="M18 38 Q34 44 50 38 M20 48 Q34 54 48 48" stroke="#FFD43B" stroke-width="4" fill="none" stroke-linecap="round"/></g><g transform="rotate(25 66 55)"><rect x="61" y="56" width="10" height="32" rx="5" fill="#8B5A2B"/><ellipse cx="66" cy="42" rx="18" ry="23" fill="#51CF66"/><path d="M50 38 Q66 44 82 38 M52 48 Q66 54 80 48" stroke="#FFF3BF" stroke-width="4" fill="none" stroke-linecap="round"/></g></svg>`,
+  harp: `<svg class="music-svg" viewBox="0 0 100 100" aria-hidden="true"><path d="M20 86 V20 C20 12 34 12 44 20 L82 48 V86 Z" fill="#F3F0FF" stroke="#845EF7" stroke-width="7" stroke-linejoin="round"/><path d="M31 24 V80 M42 27 V80 M53 35 V80 M64 42 V80 M74 49 V80" stroke="#FFD43B" stroke-width="2.5"/><path d="M14 86 H88" stroke="#5F3DC4" stroke-width="7" stroke-linecap="round"/></svg>`,
+  trombone: `<svg class="music-svg" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-6 50 52)"><rect x="6" y="46" width="12" height="10" rx="4" fill="#E67700"/><rect x="18" y="49" width="48" height="6" rx="3" fill="#FCC419"/><path d="M62 48 L84 34 Q98 52 88 68 L62 56Z" fill="#FFD43B" stroke="#E67700" stroke-width="3" stroke-linejoin="round"/><path d="M24 58 H55 Q70 58 70 72 Q70 84 56 84 H18" fill="none" stroke="#FCC419" stroke-width="6" stroke-linecap="round"/><path d="M18 84 H36" stroke="#FFD43B" stroke-width="8" stroke-linecap="round"/><path d="M32 49 V40 M42 49 V40" stroke="#E67700" stroke-width="4" stroke-linecap="round"/></g></svg>`,
+  bell: `<svg class="music-svg" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 20 C30 20 28 42 24 62 C22 72 18 76 14 79 H86 C82 76 78 72 76 62 C72 42 70 20 50 20Z" fill="#FFD43B" stroke="#E67700" stroke-width="4" stroke-linejoin="round"/><rect x="12" y="78" width="76" height="8" rx="4" fill="#E67700"/><circle cx="50" cy="89" r="6" fill="#8B5A2B"/><path d="M50 14 C44 14 42 18 42 22 H58 C58 18 56 14 50 14Z" fill="#FCC419" stroke="#E67700" stroke-width="2"/><path d="M38 32 C34 44 34 56 32 66" stroke="#FFF3BF" stroke-width="5" stroke-linecap="round" fill="none" opacity=".85"/></svg>`,
+  horn: `<svg class="music-svg" viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="53" width="13" height="13" rx="5" fill="#E67700"/><path d="M19 60 H36 C48 60 50 74 62 74 C72 74 78 64 78 50 V32" fill="none" stroke="#FCC419" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M68 30 L88 10 L94 42 Z" fill="#FFD43B" stroke="#E67700" stroke-width="3" stroke-linejoin="round"/><path d="M30 60 V68 M58 74 V65" stroke="#E67700" stroke-width="3" stroke-linecap="round"/></svg>`,
+  windchime: `<svg class="music-svg" viewBox="0 0 100 100" aria-hidden="true"><line x1="18" y1="18" x2="82" y2="18" stroke="#8B5A2B" stroke-width="7" stroke-linecap="round"/><line x1="50" y1="6" x2="50" y2="18" stroke="#8B5A2B" stroke-width="4" stroke-linecap="round"/><path d="M28 18 V30 M42 18 V36 M56 18 V42 M70 18 V50" stroke="#B197FC" stroke-width="2.5"/><g fill="#74C0FC" stroke="#4EA8FF" stroke-width="2"><rect x="23" y="30" width="10" height="42" rx="5"/><rect x="37" y="36" width="10" height="46" rx="5"/><rect x="51" y="42" width="10" height="42" rx="5"/><rect x="65" y="50" width="10" height="36" rx="5"/></g><g fill="#FFE066"><circle cx="28" cy="30" r="3"/><circle cx="42" cy="36" r="3"/><circle cx="56" cy="42" r="3"/><circle cx="70" cy="50" r="3"/></g></svg>`,
+  ranat: `<svg class="music-svg" viewBox="0 0 100 100" aria-hidden="true"><g><rect x="13" y="22" width="10" height="40" rx="4" fill="#FF6B6B"/><rect x="25" y="25" width="10" height="37" rx="4" fill="#FFD43B"/><rect x="37" y="28" width="10" height="34" rx="4" fill="#51CF66"/><rect x="49" y="31" width="10" height="31" rx="4" fill="#4EA8FF"/><rect x="61" y="34" width="10" height="28" rx="4" fill="#B197FC"/><rect x="73" y="37" width="10" height="25" rx="4" fill="#FF9F43"/></g><path d="M8 60 Q50 68 92 60 L86 82 Q50 90 14 82Z" fill="#B5651D" stroke="#8B4513" stroke-width="3"/><path d="M15 68 Q50 75 85 68" stroke="#E9B872" stroke-width="3" fill="none"/></svg>`,
+  gong: `<svg class="music-svg" viewBox="0 0 100 100" aria-hidden="true"><path d="M18 12 H82 M24 12 V26 M76 12 V26" stroke="#C92A2A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M50 12 V22" stroke="#C92A2A" stroke-width="4"/><circle cx="50" cy="56" r="34" fill="#E67700" stroke="#A64B00" stroke-width="4"/><circle cx="50" cy="56" r="24" fill="#FFD43B" opacity=".72"/><circle cx="50" cy="56" r="10" fill="#FCC419" stroke="#A64B00" stroke-width="3"/><path d="M27 43 A30 30 0 0 1 50 26" fill="none" stroke="#FFF3BF" stroke-width="4" stroke-linecap="round" opacity=".8"/></svg>`,
+  khim: `<svg class="music-svg" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 34 H88 L80 80 H20Z" fill="#B5651D" stroke="#8B4513" stroke-width="3" stroke-linejoin="round"/><path d="M20 41 H80 L74 72 H26Z" fill="#E9B872"/><g stroke="#FFF3BF" stroke-width="1.6"><path d="M24 44 L29 69 M31 44 L34 69 M38 44 L39 69 M45 44 L44 69 M52 44 L49 69 M59 44 L54 69 M66 44 L59 69 M73 44 L64 69 M80 44 L69 69"/></g><g fill="#C92A2A"><circle cx="28" cy="44" r="2.2"/><circle cx="36" cy="44" r="2.2"/><circle cx="44" cy="44" r="2.2"/><circle cx="52" cy="44" r="2.2"/><circle cx="60" cy="44" r="2.2"/><circle cx="68" cy="44" r="2.2"/><circle cx="76" cy="44" r="2.2"/></g><path d="M18 80 V86 M82 80 V86" stroke="#8B4513" stroke-width="6" stroke-linecap="round"/></svg>`,
+  saw: `<svg class="music-svg" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-14 50 52)"><rect x="46" y="8" width="8" height="52" rx="3" fill="#6B3E1D"/><circle cx="50" cy="8" r="6" fill="#B5651D"/><circle cx="50" cy="8" r="2.5" fill="#FFF3BF"/><g fill="#FFD43B"><circle cx="42" cy="20" r="4"/><circle cx="42" cy="32" r="4"/></g><path d="M50 52 C32 52 28 68 36 78 C40 84 46 86 50 86 C54 86 60 84 64 78 C72 68 68 52 50 52Z" fill="#8B5A2B"/><path d="M42 58 C36 64 37 72 42 77" fill="none" stroke="#E9B872" stroke-width="3" opacity=".75"/><rect x="36" y="72" width="28" height="5" rx="2.5" fill="#5C3A1E"/><path d="M49 18 V84 M51 18 V84" stroke="#FFF3BF" stroke-width="1.3"/><line x1="20" y1="70" x2="86" y2="22" stroke="#F8F0E3" stroke-width="3.5" stroke-linecap="round"/><line x1="20" y1="70" x2="86" y2="22" stroke="#E03131" stroke-width="2.5" stroke-dasharray="9 10" stroke-linecap="round"/></g></svg>`,
+  ching: `<svg class="music-svg" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-18 36 54)"><circle cx="34" cy="54" r="22" fill="#FFD43B" stroke="#E67700" stroke-width="3"/><circle cx="34" cy="54" r="11" fill="#FCC419" stroke="#E67700" stroke-width="2.5"/><circle cx="34" cy="54" r="4" fill="#E67700"/><path d="M34 32 Q28 18 18 14" stroke="#E03131" stroke-width="4" fill="none" stroke-linecap="round"/></g><g transform="rotate(18 64 54)"><circle cx="66" cy="54" r="22" fill="#FFD43B" stroke="#E67700" stroke-width="3"/><circle cx="66" cy="54" r="11" fill="#FCC419" stroke="#E67700" stroke-width="2.5"/><circle cx="66" cy="54" r="4" fill="#E67700"/><path d="M66 32 Q72 18 82 14" stroke="#E03131" stroke-width="4" fill="none" stroke-linecap="round"/></g><path d="M34 68 Q50 86 66 68" stroke="#E03131" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+};
+const MUSIC = [
+  {id:'drum',      th:'กลอง',       en:'drum'},
+  {id:'piano',     th:'เปียโน',      en:'piano'},
+  {id:'guitar',    th:'กีตาร์',      en:'guitar'},
+  {id:'violin',    th:'ไวโอลิน',     en:'violin'},
+  {id:'trumpet',   th:'ทรัมเป็ต',    en:'trumpet'},
+  {id:'saxophone', th:'แซกโซโฟน',   en:'saxophone'},
+  {id:'flute',     th:'ขลุ่ย',       en:'flute'},
+  {id:'accordion', th:'หีบเพลง',     en:'accordion'},
+  {id:'banjo',     th:'แบนโจ',       en:'banjo'},
+  {id:'maracas',   th:'มาราคัส',     en:'maracas'},
+  {id:'harp',      th:'ฮาร์ป',       en:'harp'},
+  {id:'trombone',  th:'ทรอมโบน',     en:'trombone'},
+  {id:'bell',      th:'ระฆัง',       en:'bell'},
+  {id:'horn',      th:'แตร',         en:'horn'},
+  {id:'windchime', th:'กระดิ่งลม',    en:'wind chime'},
+  {id:'ranat',     th:'ระนาด',       en:'xylophone'},
+  {id:'gong',      th:'ฆ้อง',        en:'gong'},
+  {id:'khim',      th:'ขิม',         en:'dulcimer'},
+  {id:'saw',       th:'ซอ',          en:'Thai fiddle'},
+  {id:'ching',     th:'ฉิ่ง',         en:'cymbals'},
+].map(m => ({...m, svg: MUSIC_SVG[m.id]}));
+const musicIcon = (m) => m.svg || '';
+
+/* ตัวอักษร: โหมดไทยเรียนพยัญชนะ ก–ฮ 44 ตัว / โหมดอังกฤษเรียน A–Z 26 ตัว
+   (เสียงอ่านใช้ชื่อตัวอักษรไทยตามแบบมาตรฐาน เช่น กอ ไก่, ขอ ไข่; อังกฤษใช้ชื่อตัวอักษรและคำตัวอย่าง) */
+const TH_LETTERS = [
+  {ch:'ก', word:'ไก่',      sound:'กอ ไก่',       emoji:'🐔'},
+  {ch:'ข', word:'ไข่',      sound:'ขอ ไข่',       emoji:'🥚'},
+  {ch:'ฃ', word:'ขวด',     sound:'ขอ ขวด',      emoji:'🍼'},
+  {ch:'ค', word:'ควาย',    sound:'คอ ควาย',     emoji:'🐃'},
+  {ch:'ฅ', word:'คน',      sound:'คอ คน',       emoji:'👤'},
+  {ch:'ฆ', word:'ระฆัง',    sound:'คอ ระฆัง',     emoji:'🔔'},
+  {ch:'ง', word:'งู',       sound:'งอ งู',        emoji:'🐍'},
+  {ch:'จ', word:'จาน',     sound:'จอ จาน',      emoji:'🍽️'},
+  {ch:'ฉ', word:'ฉิ่ง',      sound:'ฉอ ฉิ่ง',      emoji:'🎶'},
+  {ch:'ช', word:'ช้าง',     sound:'ชอ ช้าง',     emoji:'🐘'},
+  {ch:'ซ', word:'โซ่',       sound:'ซอ โซ่',       emoji:'⛓️'},
+  {ch:'ฌ', word:'เฌอ',      sound:'ชอ เฌอ',      emoji:'🌳'},
+  {ch:'ญ', word:'หญิง',     sound:'ยอ หญิง',     emoji:'👩'},
+  {ch:'ฎ', word:'ชฎา',      sound:'ดอ ชฎา',      emoji:'👑'},
+  {ch:'ฏ', word:'ปฏัก',     sound:'ตอ ปฏัก',     emoji:'⚓'},
+  {ch:'ฐ', word:'ฐาน',      sound:'ถอ ฐาน',      emoji:'🧱'},
+  {ch:'ฑ', word:'มณโฑ',     sound:'ทอ มณโฑ',     emoji:'👸'},
+  {ch:'ฒ', word:'ผู้เฒ่า',    sound:'ทอ ผู้เฒ่า',    emoji:'👴'},
+  {ch:'ณ', word:'เณร',      sound:'นอ เณร',      emoji:'👦'},
+  {ch:'ด', word:'เด็ก',      sound:'ดอ เด็ก',      emoji:'🧒'},
+  {ch:'ต', word:'เต่า',      sound:'ตอ เต่า',      emoji:'🐢'},
+  {ch:'ถ', word:'ถุง',      sound:'ถอ ถุง',      emoji:'🛍️'},
+  {ch:'ท', word:'ทหาร',     sound:'ทอ ทหาร',     emoji:'💂'},
+  {ch:'ธ', word:'ธง',       sound:'ทอ ธง',       emoji:'🚩'},
+  {ch:'น', word:'หนู',      sound:'นอ หนู',      emoji:'🐭'},
+  {ch:'บ', word:'ใบไม้',     sound:'บอ ใบไม้',     emoji:'🍃'},
+  {ch:'ป', word:'ปลา',      sound:'ปอ ปลา',      emoji:'🐟'},
+  {ch:'ผ', word:'ผึ้ง',      sound:'ผอ ผึ้ง',      emoji:'🐝'},
+  {ch:'ฝ', word:'ฝา',       sound:'ฝอ ฝา',       emoji:'🍯'},
+  {ch:'พ', word:'พาน',      sound:'พอ พาน',      emoji:'🥣'},
+  {ch:'ฟ', word:'ฟัน',      sound:'ฟอ ฟัน',      emoji:'🦷'},
+  {ch:'ภ', word:'สำเภา',    sound:'พอ สำเภา',    emoji:'🚢'},
+  {ch:'ม', word:'ม้า',       sound:'มอ ม้า',       emoji:'🐴'},
+  {ch:'ย', word:'ยักษ์',     sound:'ยอ ยักษ์',     emoji:'👹'},
+  {ch:'ร', word:'เรือ',     sound:'รอ เรือ',     emoji:'⛵'},
+  {ch:'ล', word:'ลิง',      sound:'ลอ ลิง',      emoji:'🐵'},
+  {ch:'ว', word:'แหวน',     sound:'วอ แหวน',     emoji:'💍'},
+  {ch:'ศ', word:'ศาลา',     sound:'สอ ศาลา',     emoji:'🛖'},
+  {ch:'ษ', word:'ฤๅษี',      sound:'สอ ฤๅษี',      emoji:'🧙'},
+  {ch:'ส', word:'เสือ',      sound:'สอ เสือ',      emoji:'🐯'},
+  {ch:'ห', word:'หีบ',      sound:'หอ หีบ',      emoji:'🧰'},
+  {ch:'ฬ', word:'จุฬา',     sound:'ลอ จุฬา',     emoji:'🪁'},
+  {ch:'อ', word:'อ่าง',     sound:'ออ อ่าง',     emoji:'🛁'},
+  {ch:'ฮ', word:'นกฮูก',    sound:'ฮอ นกฮูก',    emoji:'🦉'},
+];
+const EN_LETTERS = [
+  {ch:'A', word:'apple',      emoji:'🍎'},
+  {ch:'B', word:'ball',       emoji:'⚽'},
+  {ch:'C', word:'cat',        emoji:'🐱'},
+  {ch:'D', word:'dog',        emoji:'🐶'},
+  {ch:'E', word:'elephant',   emoji:'🐘'},
+  {ch:'F', word:'fish',       emoji:'🐟'},
+  {ch:'G', word:'grapes',     emoji:'🍇'},
+  {ch:'H', word:'hat',        emoji:'👒'},
+  {ch:'I', word:'ice cream',  emoji:'🍦'},
+  {ch:'J', word:'juice',      emoji:'🧃'},
+  {ch:'K', word:'kite',       emoji:'🪁'},
+  {ch:'L', word:'lion',       emoji:'🦁'},
+  {ch:'M', word:'moon',       emoji:'🌙'},
+  {ch:'N', word:'nose',       emoji:'👃'},
+  {ch:'O', word:'orange',     emoji:'🍊'},
+  {ch:'P', word:'pig',        emoji:'🐷'},
+  {ch:'Q', word:'queen',      emoji:'👸'},
+  {ch:'R', word:'rainbow',    emoji:'🌈'},
+  {ch:'S', word:'sun',        emoji:'☀️'},
+  {ch:'T', word:'turtle',     emoji:'🐢'},
+  {ch:'U', word:'umbrella',   emoji:'☂️'},
+  {ch:'V', word:'van',        emoji:'🚐'},
+  {ch:'W', word:'watermelon', emoji:'🍉'},
+  {ch:'X', word:'xylophone',  emoji:'🎹'},
+  {ch:'Y', word:'yo-yo',      emoji:'🪀'},
+  {ch:'Z', word:'zebra',      emoji:'🦓'},
+];
+const letterSet = () => isEN() ? EN_LETTERS : TH_LETTERS;
+
+/* เงา 10 ข้อ + แยกประเภท 10 ข้อ (รวม 20 ข้อ) */
+const SHADOW_ITEMS = [
+  {emoji:'🐘', th:'ช้าง',      en:'elephant'},
+  {emoji:'🦁', th:'สิงโต',     en:'lion'},
+  {emoji:'🐰', th:'กระต่าย',   en:'rabbit'},
+  {emoji:'🐢', th:'เต่า',       en:'turtle'},
+  {emoji:'🦋', th:'ผีเสื้อ',     en:'butterfly'},
+  {emoji:'🚗', th:'รถยนต์',    en:'car'},
+  {emoji:'✈️', th:'เครื่องบิน', en:'airplane'},
+  {emoji:'🚲', th:'จักรยาน',   en:'bicycle'},
+  {emoji:'🍎', th:'แอปเปิ้ล',   en:'apple'},
+  {emoji:'🌳', th:'ต้นไม้',     en:'tree'},
+];
+const SORT_CATS = [
+  {id:'animals',     th:'สัตว์',         en:'animal',           article:'an', items:ANIMALS},
+  {id:'fruits',      th:'ผลไม้',        en:'fruit',            article:'a',  items:FRUITS},
+  {id:'vehicles',    th:'ยานพาหนะ',    en:'vehicle',          article:'a',  items:VEHICLES},
+  {id:'instruments', th:'เครื่องดนตรี',  en:'musical instrument', article:'a', items:MUSIC},
+];
+
 const NUM_COLORS = ['#FF6B6B','#FF9F43','#4EA8FF','#51CF66','#B197FC','#F783AC'];
 const SHAPE_COLORS = ['#FF6B6B','#4EA8FF','#FFD43B','#51CF66','#B197FC','#FF922B'];
 const animalSound = (a) => isEN() ? a.soundEn : a.soundTh;
@@ -698,17 +1293,54 @@ function shapeSVG(id, color){
   return '<svg class="shape-svg" viewBox="0 0 100 100" fill="'+color+'" aria-hidden="true">'+inner+'</svg>';
 }
 
-const GAME_IDS = ['colors','animals','count','shapes','fruits','memory','body','paint'];
+const GAME_IDS = ['colors','animals','count','shapes','fruits','memory','body','paint',
+                  'vehicles','nature','opposites','feelings','home','music','letters','shadow'];
 
 /* ================= ตัวช่วยหน้าจอเกม ================= */
 let gameEpoch = 0; /* เพิ่มขึ้นทุกครั้งที่เข้า/ออกเกม กัน timer เก่าไปเปลี่ยนข้อในเกมใหม่ */
+let bags = {};          /* หยิบรายการจากถุงสุ่มโดยไม่ซ้ำ จนครบทุกข้อ */
+let oppPlan = null;     /* ลำดับคู่ตรงข้าม 20 คู่ */
+let shadowState = null; /* แผน 10 เงา + 10 แยกประเภท */
+let musicCurrent = null;/* เครื่องดนตรีของข้อปัจจุบัน (สำหรับปุ่มฟังเสียงอีกครั้ง) */
+function fromBag(key, arr){
+  if(!bags[key] || !bags[key].length) bags[key] = shuffle(arr);
+  return bags[key].pop();
+}
+/* เทียบว่าคำสองคำซ้ำหรือซ้อนกันไหม (ไทยเทียบแบบมีสระ/วรรณยุกต์ติดกัน, อังกฤษเทียบเป็นคำ) */
+function labelsOverlap(a, b){
+  a = String(a || '').toLowerCase(); b = String(b || '').toLowerCase();
+  if(!a || !b) return false;
+  if(/[\u0E00-\u0E7F]/.test(a + b)) return a.includes(b) || b.includes(a);
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp('(^|\\s)' + esc(a) + '(\\s|$)').test(b) ||
+         new RegExp('(^|\\s)' + esc(b) + '(\\s|$)').test(a);
+}
+/* เลือกคำตอบ 3 ข้อ: เป้าหมาย + ตัวลวง 2 ข้อที่ไม่ซ้ำ/ไม่ซ้อนกับคำอื่น */
+function pickOptions(target, pool, count = 2, labelFn = nm){
+  const out = [target];
+  const fits = (x) => !out.includes(x) && !out.some(y => labelsOverlap(labelFn(x), labelFn(y)));
+  for(const x of shuffle(pool)){ if(out.length >= count + 1) break; if(fits(x)) out.push(x); }
+  if(out.length < count + 1){
+    for(const x of shuffle(pool)){ if(out.length >= count + 1) break; if(!out.includes(x)) out.push(x); }
+  }
+  return shuffle(out);
+}
+const itemIcon = (it) => it.svg || it.emoji || '';
+const withArt = (w) => (/^[aeiou]/i.test(String(w)) ? 'an ' : 'a ') + w;
 const area = () => $('#gameArea');
-function setPrompt(main, sub){
+function setPrompt(main, sub, opts){
   clearPraise();
   area().innerHTML = '<h2 class="prompt"></h2>' + (sub ? '<p class="prompt-sub"></p>' : '') + '<div id="stage"></div>';
   $('.prompt').textContent = main;
   if(sub) $('.prompt-sub').textContent = sub;
-  speak(main + (sub ? ' ' + sub : ''));
+  /* opts.say = ข้อความสำหรับอ่านออกเสียง (เช่น อ่านชื่อตัวอักษรไทย "กอ ไก่" ขณะที่จอแสดง "ก ไก่")
+     opts.onSpoken = เรียกหลังพูดจบ (ใช้เล่นเสียงเอฟเฟกต์เครื่องดนตรีต่อจากชื่อ) */
+  const say = (opts && opts.say) ? opts.say : main + (sub ? ' ' + sub : '');
+  const p = speak(say);
+  /* onSpoken เรียกหลังพูดจบจริง ๆ เท่านั้น (ยกเว้นปิดเสียงพูดไว้ แต่เปิดเสียงเอฟเฟกต์)
+     กันเสียงเอฟเฟกต์ของข้อเก่าเล่นแทรกตอนเด็กแตะคำตอบหรือเปลี่ยนข้อ */
+  if(opts && opts.onSpoken) p.then(completed => { if(completed || !state.speak) opts.onSpoken(); });
+  return p;
 }
 function renderProgress(){
   const p = $('#progress');
@@ -731,7 +1363,7 @@ function withLabel(btn, labelText){
   if(labelText){ const label=document.createElement('span'); label.className='label-under'; label.textContent=labelText; wrap.appendChild(label); }
   return wrap;
 }
-function handleCorrect(btn, praiseText, nextFn, speakText){
+function handleCorrect(btn, praiseText, nextFn, speakText, afterSpeak){
   if(state.busy) return; state.busy = true;
   const epoch = gameEpoch;
   const praise = praiseText || pick(t().praise);
@@ -740,15 +1372,18 @@ function handleCorrect(btn, praiseText, nextFn, speakText){
   btn.classList.add('correct'); sndHappy(); addStars(1);
   showPraise(praise, 8000);
   const started = Date.now();
-  /* รอให้พูดเฉลยจบก่อน แล้วเว้นจังหวะหายใจเล็กน้อยจึงเปลี่ยนข้อถัดไป */
+  /* รอให้พูดเฉลยจบก่อน แล้วเว้นจังหวะหายใจเล็กน้อยจึงเปลี่ยนข้อถัดไป
+     afterSpeak (ไม่บังคับ) เรียกหลังพูดจบและคืนจำนวนมิลลิวินาทีที่ควรเว้นเพิ่ม เช่น เล่นเสียงเอฟเฟกต์เครื่องดนตรี */
   speak((speakText ? speakText + ' ' : '') + praise).then(completed => {
+    if(epoch !== gameEpoch) return;
     const elapsed = Date.now() - started;
-    const delay = Math.max(0, 900 - elapsed) + (completed ? 420 : 550);
+    const baseDelay = Math.max(0, 900 - elapsed) + (completed ? 420 : 550);
+    const extra = afterSpeak ? Math.max(0, Number(afterSpeak(completed)) || 0) : 0;
     setTimeout(()=>{
       if(epoch !== gameEpoch) return;
       clearPraise();
       state.busy = false; nextFn && nextFn();
-    }, delay);
+    }, baseDelay + extra);
   });
 }
 function handleWrong(btn, learnText){
@@ -757,11 +1392,12 @@ function handleWrong(btn, learnText){
   tone(340, 0, .18, 'sine'); tone(300, .14, .2, 'sine');
   const msg = learnText ? learnText + (isEN() ? '. ' : ' ') + t().tryAgain : t().tryAgain;
   /* ถ้าประโยคเดิมยังพูดไม่จบ ไม่ต้องเริ่มอ่านซ้ำ */
-  if(!(speechWait && speechWait.text === msg)) speak(msg);
+  if(!(speechWait && speechWait.text === speechSafe(msg))) speak(msg);
   setTimeout(()=>btn.classList.remove('wrong'), 500);
 }
 function endScreen(){
   state.round = state.totalRounds; renderProgress();
+  musicCurrent = null;
   clearPraise(); stopSpeak(); sndWin();
   const epoch = gameEpoch;
   const d = t();
@@ -816,7 +1452,15 @@ function gameColors(){
 /* ================= เกมที่ 2: เสียงสัตว์ / Animal Sounds ================= */
 function gameAnimals(){
   const target = pick(ANIMALS);
-  const opts = shuffle([target, ...sample(ANIMALS.filter(a=>a!==target), 2)]);
+  /* ไม่ให้ตัวเลือกมีสัตว์ที่ร้องเสียงเหมือนเป้าหมาย (เช่น สิงโตกับเสือต่างร้อง "roar roar")
+     เพราะเด็กจะแยกไม่ได้ว่าคำตอบที่ถูกต้องคือตัวไหน — เทียบในภาษาที่กำลังเล่น และตัดคำซ้ำออก
+     เพื่อให้ "roar" กับ "roar roar" ถือว่าเป็นเสียงเดียวกัน */
+  const soundKey = s => s.toLowerCase().trim().split(/\s+/)
+    .filter((w, i, arr) => i === 0 || w !== arr[i - 1]).join(' ');
+  const targetSound = soundKey(animalSound(target));
+  const pool = ANIMALS.filter(a => a !== target &&
+    soundKey(animalSound(a)) !== targetSound);
+  const opts = shuffle([target, ...sample(pool, 2)]);
   setPrompt(
     animalSound(target) + '! ' + (isEN() ? 'Whose sound is that?' : 'เสียงใครเอ่ย?'),
     isEN() ? 'Listen to the sound, then tap the right animal 🐾' : 'ฟังเสียงแล้วแตะสัตว์ตัวที่ถูกต้อง 🐾'
@@ -842,9 +1486,9 @@ function gameCount(){
   const n = 1 + Math.floor(Math.random()*5);
   const animal = pick(ANIMALS.concat(FRUITS));
   countState = {n, animal, tapped:0, stage:'tap'};
+  /* ยังไม่ถามคำถาม "ทั้งหมดกี่ตัว" ในรอบนี้ จะถามอีกครั้งหลังนับครบ เพื่อไม่ให้คำถามซ้ำ */
   setPrompt(
-    isEN() ? 'Tap and count the ' + nm(animal) + '!' : 'แตะนับ ' + nm(animal) + ' ทีละตัวเลย!',
-    isEN() ? 'How many are there in all? 🤔' : 'ทั้งหมดมีกี่ตัวเอ่ย? 🤔'
+    isEN() ? 'Tap and count the ' + nm(animal) + ' one by one!' : 'แตะนับ ' + nm(animal) + ' ทีละตัวเลย!'
   );
   const stage = $('#stage');
   const zone = document.createElement('div'); zone.className='count-area';
@@ -864,7 +1508,9 @@ function tapCount(btn){
   const badge = document.createElement('span'); badge.className='badge'; badge.textContent = countState.tapped;
   btn.appendChild(badge);
   sndPop(countState.tapped - 1);
-  const spoken = speak(String(countState.tapped) + ' ' + numWord(countState.tapped));
+  /* อ่านเป็นคำอ่านภาษาไทย/อังกฤษเพียงอย่างเดียว ไม่ส่งทั้งเลขและคำอ่านไปพร้อมกัน
+     (เช่น "1 หนึ่ง" หรือ "1 one" จะทำให้เสียงอ่านว่า "หนึ่ง หนึ่ง" / "one one" ซ้ำ) */
+  const spoken = speak(numWord(countState.tapped));
   if(countState.tapped >= countState.n){
     countState.stage = 'quiz';
     const epoch = gameEpoch;
@@ -878,9 +1524,10 @@ function tapCount(btn){
 }
 function countQuiz(){
   const {n} = countState;
+  /* ไม่บอกจำนวน n ในคำถาม เพราะเด็กเพิ่งนับจบและต้องเป็นคนเลือกคำตอบเอง */
   setPrompt(
     isEN() ? 'How many in total?' : 'ทั้งหมดกี่ตัวเอ่ย?',
-    isEN() ? 'Is it ' + n + '? Tap the correct number 🔢' : n + ' ตัวใช่ไหม แตะเลขที่ถูกต้องนะ 🔢'
+    isEN() ? 'Tap the correct number 🔢' : 'แตะเลขที่ถูกต้องนะ 🔢'
   );
   const pool = [1,2,3,4,5].filter(x => x !== n);
   const finalOpts = shuffle([n, ...sample(pool, 2)]);
@@ -895,9 +1542,9 @@ function countQuiz(){
         handleCorrect(b,
           isEN() ? 'Yes! Great job!' : 'ถูกต้อง! เก่งมาก!',
           ()=>nextRound(gameCount),
-          isEN() ? 'There are ' + n + ' in total.' : 'ทั้งหมด ' + n + ' ตัว');
+          isEN() ? 'There are ' + numWord(n) + ' in total.' : 'ทั้งหมด ' + numWord(n) + ' ตัว');
       } else {
-        handleWrong(b, isEN() ? 'This is number ' + num + ' ' + numWord(num) : 'นี่เลข ' + num + ' ' + numWord(num));
+        handleWrong(b, isEN() ? 'This is number ' + numWord(num) : 'นี่คือเลข' + numWord(num));
       }
     });
     stage.appendChild(b);
@@ -1150,14 +1797,291 @@ function gamePaint(){
   }));
 }
 
+/* ================= เกมที่ 9: ยานพาหนะ / Vehicles ================= */
+function gameVehicles(){
+  const target = fromBag('vehicles', VEHICLES);
+  const opts = pickOptions(target, VEHICLES);
+  setPrompt(
+    isEN() ? 'Which one is the ' + nm(target) + '?' : 'อันไหนคือ' + nm(target) + 'เอ่ย?',
+    isEN() ? 'Tap the correct vehicle 🚗' : 'แตะยานพาหนะที่ถูกต้อง 🚗'
+  );
+  const stage = $('#stage'); stage.className = 'choices';
+  opts.forEach(v => {
+    const b = choiceButton(v.emoji, (btn) => {
+      if(v === target){
+        handleCorrect(btn,
+          isEN() ? 'Great job!' : 'เก่งมาก!',
+          ()=>nextRound(gameVehicles),
+          isEN() ? 'This is ' + withArt(nm(v)) + '.' : 'นี่คือ' + nm(v));
+      } else {
+        handleWrong(btn, isEN() ? 'This is ' + withArt(nm(v)) : 'นี่คือ' + nm(v));
+      }
+    });
+    stage.appendChild(withLabel(b, nm(v)));
+  });
+}
+
+/* ================= เกมที่ 10: อากาศและธรรมชาติ / Weather & Nature ================= */
+function gameNature(){
+  const target = fromBag('nature', NATURE);
+  const opts = pickOptions(target, NATURE);
+  setPrompt(
+    isEN() ? 'Which one is the ' + nm(target) + '?' : 'อันไหนคือ' + nm(target) + 'เอ่ย?',
+    isEN() ? 'Tap the correct picture 🌦️' : 'แตะภาพธรรมชาติที่ถูกต้อง 🌦️'
+  );
+  const stage = $('#stage'); stage.className = 'choices';
+  opts.forEach(it => {
+    const b = choiceButton(it.emoji, (btn) => {
+      if(it === target){
+        handleCorrect(btn,
+          isEN() ? 'Great job!' : 'เก่งมาก!',
+          ()=>nextRound(gameNature),
+          isEN() ? 'This is the ' + nm(it) + '.' : 'นี่คือ' + nm(it));
+      } else {
+        handleWrong(btn, isEN() ? 'This is the ' + nm(it) : 'นี่คือ' + nm(it));
+      }
+    });
+    stage.appendChild(withLabel(b, nm(it)));
+  });
+}
+
+/* ================= เกมที่ 11: ตรงข้าม / Opposites =================
+   สุ่มด้านที่จะถาม (a หรือ b) แล้วให้หา "อีกด้าน" ของคู่เดียวกัน
+   ตัวลวงเป็นคำด้านเดียวกับคำตอบ จากคู่ื่น และไม่ให้คำซ้ำ/ซ้อนกัน */
+function gameOpposites(){
+  const pair = fromBag('oppPairs', OPPOSITES.map((p, i) => ({...p, pairIdx:i})));
+  const flip = Math.random() < 0.5;
+  const promptIt = flip ? pair.b : pair.a;
+  const targetIt = flip ? pair.a : pair.b;
+  const targetSide = flip ? 'a' : 'b';   /* pair.a/pair.b ไม่มีฟิลด์ side (มีเฉพาะรายการใน OPPOSITE_ITEMS) */
+  const near = OPP_NEAR[pair.pairIdx] || [];
+  const pool = OPPOSITE_ITEMS.filter(it => it.pair !== pair.pairIdx && it.side === targetSide &&
+    !near.includes(it.pair) && !labelsOverlap(nm(it), nm(promptIt)));
+    /* กันตัวลวงที่คำซ้อน/คล้ายคำตั้งต้น (เช่น เด็ก กับ เด็กผู้ชาย) และคำใกล้ความหมายชวนสับสน */
+  const opts = pickOptions(targetIt, pool);
+  setPrompt(
+    isEN() ? 'What is the opposite of ' + nm(promptIt) + '?'
+           : 'คำตรงข้ามของ' + nm(promptIt) + 'คืออะไรเอ่ย?',
+    isEN() ? 'Tap the opposite word 👆' : 'แตะคำที่มีความหมายตรงข้าม 👆'
+  );
+  const stage = $('#stage');
+  const card = document.createElement('div'); card.className = 'opp-card';
+  const pe = document.createElement('span'); pe.className = 'opp-emoji' + (promptIt.multi ? ' multi' : ''); pe.textContent = promptIt.emoji;
+  const pl = document.createElement('span'); pl.className = 'opp-label'; pl.textContent = nm(promptIt);
+  card.appendChild(pe); card.appendChild(pl); stage.appendChild(card);
+  const choices = document.createElement('div'); choices.className = 'choices'; stage.appendChild(choices);
+  opts.forEach(it => {
+    const b = choiceButton(
+      '<span class="opp-choice-emoji' + (it.multi ? ' multi' : '') + '">' + it.emoji + '</span>',
+      (btn) => {
+        if(it === targetIt){
+          handleCorrect(btn,
+            isEN() ? "That's right!" : 'ใช่เลย! ถูกต้อง!',
+            ()=>nextRound(gameOpposites),
+            isEN() ? 'The opposite of ' + nm(promptIt) + ' is ' + nm(it) + '.'
+                   : 'คำตรงข้ามของ' + nm(promptIt) + 'คือ' + nm(it));
+        } else {
+          handleWrong(btn, isEN() ? 'This is ' + nm(it) : 'นี่คือ' + nm(it));
+        }
+      });
+    choices.appendChild(withLabel(b, nm(it)));
+  });
+}
+
+/* ================= เกมที่ 12: อารมณ์ / Feelings ================= */
+function gameFeelings(){
+  const target = fromBag('feelings', FEELINGS);
+  const opts = pickOptions(target, FEELINGS);
+  setPrompt(
+    isEN() ? 'Which face is ' + nm(target) + '?'
+           : 'หน้าไหนกำลัง' + nm(target) + 'เอ่ย?',
+    isEN() ? 'Tap the matching face 😊' : 'แตะหน้าที่ตรงกับความรู้สึก 😊'
+  );
+  const stage = $('#stage'); stage.className = 'choices';
+  opts.forEach(it => {
+    const b = choiceButton(it.emoji, (btn) => {
+      if(it === target){
+        handleCorrect(btn,
+          isEN() ? 'Yes! Great job!' : 'ใช่เลย! เก่งมาก!',
+          ()=>nextRound(gameFeelings),
+          isEN() ? 'This face is ' + nm(it) + '.' : 'หน้านี้กำลัง' + nm(it));
+      } else {
+        handleWrong(btn, isEN() ? 'This face is ' + nm(it) : 'หน้านี้กำลัง' + nm(it));
+      }
+    });
+    stage.appendChild(withLabel(b, nm(it)));
+  });
+}
+
+/* ================= เกมที่ 13: ของใช้ในบ้าน / Around the House ================= */
+function gameHome(){
+  const target = fromBag('home', HOME_ITEMS);
+  const opts = pickOptions(target, HOME_ITEMS);
+  setPrompt(
+    isEN() ? 'Which one is the ' + nm(target) + '?' : 'อันไหนคือ' + nm(target) + 'เอ่ย?',
+    isEN() ? 'Tap the correct household item 🏠' : 'แตะของใช้ในบ้านที่ถูกต้อง 🏠'
+  );
+  const stage = $('#stage'); stage.className = 'choices';
+  opts.forEach(it => {
+    const b = choiceButton(it.emoji, (btn) => {
+      if(it === target){
+        handleCorrect(btn,
+          isEN() ? 'Great job!' : 'เก่งมาก!',
+          ()=>nextRound(gameHome),
+          isEN() ? 'This is ' + withArt(nm(it)) + '.' : 'นี่คือ' + nm(it));
+      } else {
+        handleWrong(btn, isEN() ? 'This is ' + withArt(nm(it)) : 'นี่คือ' + nm(it));
+      }
+    });
+    stage.appendChild(withLabel(b, nm(it)));
+  });
+}
+
+/* ================= เกมที่ 14: เครื่องดนตรี / Musical Instruments =================
+   อ่านชื่อเครื่องดนตรีให้จบก่อน แล้วเล่นเสียงเอฟเฟกต์สั้น ๆ ของเครื่องนั้น
+   (ตอนถาม: พูดคำถามจบแล้วเล่นเสียงเป้าหมาย; ตอนตอบถูก: พูดชื่อ+praise จบแล้วเล่นเสียงซ้ำ) */
+function gameMusic(){
+  const target = fromBag('music', MUSIC);
+  musicCurrent = target;
+  ensureInstrument(target.id).catch(() => {});   /* โหลดไฟล์เสียงล่วงหน้าระหว่างอ่านคำถาม */
+  const epoch = gameEpoch;
+  const opts = pickOptions(target, MUSIC);
+  setPrompt(
+    isEN() ? 'Listen! What instrument is this?' : 'ฟังเสียงนี้แล้วทายซิ ว่าเป็นเครื่องดนตรีอะไร?',
+    isEN() ? 'Tap the correct instrument 🎵' : 'แตะเครื่องดนตรีที่ถูกต้อง 🎵',
+    { onSpoken: () => { if(epoch === gameEpoch && state.game === 'music') playInstrument(target.id); } }
+  );
+  const stage = $('#stage'); stage.className = 'choices';
+  opts.forEach(m => {
+    const b = choiceButton(musicIcon(m), (btn) => {
+      if(m === target){
+        handleCorrect(btn,
+          isEN() ? 'Yes! Great job!' : 'ใช่เลย! เก่งมาก!',
+          ()=>nextRound(gameMusic),
+          isEN() ? 'This is the ' + nm(m) + '.' : 'นี่คือ' + nm(m),
+          ()=>{ if(state.game === 'music') playInstrument(m.id); return instrSoundMs(m.id); });
+      } else {
+        handleWrong(btn, isEN() ? 'This is the ' + nm(m) : 'นี่คือ' + nm(m));
+      }
+    });
+    stage.appendChild(withLabel(b, nm(m)));
+  });
+}
+
+/* ================= เกมที่ 15: ตัวอักษร / Letters =================
+   ไทย: เรียนพยัญชนะครบ 44 ตัว (ก–ฮ) / อังกฤษ: A–Z 26 ตัว — จำนวนข้อตามชุดตัวอักษรของภาษาที่เล่น */
+function gameLetters(){
+  const set = letterSet();
+  const target = fromBag('letters', set);
+  const opts = pickOptions(target, set, 2, x => x.ch);
+  setPrompt(
+    isEN() ? 'Find the letter ' + target.ch + '. ' + target.ch + ' is for ' + target.word + '!'
+           : 'ตัวอักษรไหนอ่านว่า' + target.sound + 'เอ่ย?',
+    isEN() ? 'Tap the correct letter 🔤' : 'แตะตัวอักษรที่ถูกต้อง 🔤'
+  );
+  const stage = $('#stage'); stage.className = 'choices';
+  opts.forEach(l => {
+    const b = choiceButton(
+      '<span class="letter-glyph"></span><span class="letter-pic"></span><span class="letter-word"></span>',
+      (btn) => {
+        if(l === target){
+          handleCorrect(btn,
+            isEN() ? 'Yes! Great job!' : 'ใช่เลย! เก่งมาก!',
+            ()=>nextRound(gameLetters),
+            isEN() ? l.ch + ' is for ' + l.word + '.' : l.sound);
+        } else {
+          handleWrong(btn, isEN() ? 'This is the letter ' + l.ch + '. ' + l.ch + ' is for ' + l.word : 'นี่คือ' + l.sound);
+        }
+      }, 'letter-choice');
+    b.querySelector('.letter-glyph').textContent = l.ch;
+    b.querySelector('.letter-pic').textContent = l.emoji;
+    b.querySelector('.letter-word').textContent = l.word;
+    b.setAttribute('aria-label', isEN() ? l.ch + ' for ' + l.word : l.sound);
+    stage.appendChild(b);
+  });
+}
+
+/* ================= เกมที่ 16: เงาและแยกประเภท / Shadows & Sorting =================
+   สุ่มแผน 20 ข้อ = เงา 10 ข้อ (เห็นเงาดำ เลือกภาพสีที่ตรงกัน) + แยกประเภท 10 ข้อ
+   (ถามว่าภาพใดอยู่ในกลุ่ม สัตว์ / ผลไม้ / ยานพาหนะ / เครื่องดนตรี) */
+let shadowRoundType = null;
+function gameShadow(){
+  if(!shadowState || !shadowState.plan || shadowState.i >= shadowState.plan.length){
+    shadowState = { plan: shuffle([...Array(10).fill('shadow'), ...Array(10).fill('sort')]), i:0 };
+  }
+  shadowRoundType = shadowState.plan[shadowState.i++];
+  if(shadowRoundType === 'shadow') shadowRound(); else sortRound();
+}
+function shadowRound(){
+  const target = fromBag('shadowItems', SHADOW_ITEMS);
+  const opts = pickOptions(target, SHADOW_ITEMS);
+  setPrompt(
+    isEN() ? 'What is this a shadow of?' : 'นี่คือเงาของอะไรเอ่ย?',
+    isEN() ? 'Look at the shadow and tap the matching picture 👤' : 'ดูเงาแล้วแตะภาพสีที่ตรงกัน 👤'
+  );
+  const stage = $('#stage'); stage.className = 'shadow-stage';
+  const card = document.createElement('div'); card.className = 'shadow-card';
+  card.setAttribute('aria-label', isEN() ? 'Shadow' : 'เงา');
+  const sh = document.createElement('span'); sh.className = 'shadow-emoji'; sh.setAttribute('aria-hidden', 'true');
+  sh.textContent = target.emoji;
+  card.appendChild(sh); stage.appendChild(card);
+  const choices = document.createElement('div'); choices.className = 'choices'; stage.appendChild(choices);
+  opts.forEach(it => {
+    const b = choiceButton(it.emoji, (btn) => {
+      if(it === target){
+        handleCorrect(btn,
+          isEN() ? 'Yes! Great job!' : 'ใช่เลย! เก่งมาก!',
+          ()=>nextRound(gameShadow),
+          isEN() ? 'This is ' + withArt(nm(it)) + '.' : 'นี่คือ' + nm(it));
+      } else {
+        handleWrong(btn, isEN() ? 'This is ' + withArt(nm(it)) : 'นี่คือ' + nm(it));
+      }
+    });
+    choices.appendChild(withLabel(b, nm(it)));
+  });
+}
+function sortRound(){
+  const cat = fromBag('sortCats', SORT_CATS);
+  const pool = SORT_CATS.filter(c => c !== cat)
+    .flatMap(c => c.items.map(it => ({...it, _cat:c})));
+  const target = fromBag('sortItems_' + cat.id, cat.items.map(it => ({...it, _cat:cat})));
+  const opts = pickOptions(target, pool, 2, nm);
+  setPrompt(
+    isEN() ? 'Which one is ' + cat.article + ' ' + cat.en + '?'
+           : 'อันไหนคือ' + cat.th + 'เอ่ย?',
+    isEN() ? 'Tap the picture that belongs to that group 👆' : 'แตะภาพที่อยู่ในกลุ่ม' + cat.th + ' 👆'
+  );
+  const stage = $('#stage'); stage.className = 'choices';
+  opts.forEach(it => {
+    const b = choiceButton(itemIcon(it), (btn) => {
+      if(it === target){
+        handleCorrect(btn,
+          isEN() ? 'Yes! Great job!' : 'ใช่เลย! เก่งมาก!',
+          ()=>nextRound(gameShadow),
+          isEN() ? cap(withArt(nm(it))) + ' is ' + cat.article + ' ' + cat.en + '.'
+                 : nm(it) + 'เป็น' + cat.th);
+      } else {
+        const oc = it._cat;
+        handleWrong(btn, isEN()
+          ? 'This is ' + withArt(nm(it)) + '. It is ' + oc.article + ' ' + oc.en
+          : nm(it) + 'เป็น' + oc.th);
+      }
+    });
+    stage.appendChild(withLabel(b, nm(it)));
+  });
+}
+
 /* ================= เริ่มเกม / กลับบ้าน ================= */
 const GAME_FN = {colors:gameColors, animals:gameAnimals, count:gameCount, shapes:gameShapes,
-                 fruits:gameFruits, memory:gameMemory, body:gameBody, paint:gamePaint};
+                 fruits:gameFruits, memory:gameMemory, body:gameBody, paint:gamePaint,
+                 vehicles:gameVehicles, nature:gameNature, opposites:gameOpposites, feelings:gameFeelings,
+                 home:gameHome, music:gameMusic, letters:gameLetters, shadow:gameShadow};
 function startGame(id){
   gameEpoch++;
   state.game = id; state.round = 0; state.busy = false; countState = null; mem = null;
+  bags = {}; shadowState = null; shadowRoundType = null; musicCurrent = null;
   clearPraise();
-  state.totalRounds = id==='paint' ? 0 : (id==='memory' ? MEM_LEVELS.length : 20);
+  state.totalRounds = id==='paint' ? 0 : (id==='memory' ? MEM_LEVELS.length : (id==='letters' ? letterSet().length : 20));
   $('#homeView').classList.add('hidden');
   $('#gameView').classList.remove('hidden');
   $('#gameTitle').textContent = t().games[id];
@@ -1171,6 +2095,7 @@ function startGame(id){
 function goHome(){
   gameEpoch++;
   state.game = null; clearPraise(); stopSpeak(); sndTap(); mem = null;
+  bags = {}; shadowState = null; shadowRoundType = null; musicCurrent = null;
   $('#gameView').classList.add('hidden');
   $('#homeView').classList.remove('hidden');
   renderProgress(); history.replaceState(null,'',location.pathname + (isEN() ? '?lang=en' : ''));
@@ -1179,7 +2104,18 @@ function goHome(){
 document.querySelectorAll('.game-card').forEach(btn =>
   btn.addEventListener('click', ()=>{ sndTap(); startGame(btn.dataset.game); }));
 $('#backBtn').addEventListener('click', goHome);
-$('#speakBtn').addEventListener('click', ()=>{ sndTap(); if(state.currentPrompt) speak(state.currentPrompt); });
+$('#speakBtn').addEventListener('click', ()=>{
+  sndTap();
+  /* เกมเครื่องดนตรี: ปุ่มฟังอีกครั้งพูดคำถามแล้วเล่นเสียงเป้าหมายซ้ำให้ฟัง */
+  if(state.game === 'music' && musicCurrent && !state.busy && $('#stage')){
+    const epoch = gameEpoch, m = musicCurrent;
+    speak(state.currentPrompt).then(completed => {
+      if(epoch === gameEpoch && (completed || !state.speak)) playInstrument(m.id);
+    });
+    return;
+  }
+  if(state.currentPrompt) speak(state.currentPrompt);
+});
 $('#langBtn').addEventListener('click', toggleLang);
 $('#langBtnGame').addEventListener('click', toggleLang);
 

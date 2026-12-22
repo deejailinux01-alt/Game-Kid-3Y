@@ -84,9 +84,31 @@ def _speak_worker(gen, text, lang):
         _last_error = str(exc)
 
 
+# อักขระรูปสัญลักษณ์/อีโมจิที่ไม่ควรถูกอ่านออกเสียง (คงไว้แต่ตัวอักษรไทย/อังกฤษ/ตัวเลข/วรรคตอนปกติ)
+_TTS_SYMBOLS = re.compile(
+    "["
+    "\u200b-\u200f\u202a-\u202e\u2060-\u206f"  # อักขระล่องหน / ควบคุมทิศทาง
+    "\u2190-\u21ff"                            # ลูกศร
+    "\u2300-\u23ff"                            # สัญลักษณ์เทคนิค ⌚⏰
+    "\u2460-\u24ff"                            # ตัวเลข/ตัวอักษรในวงกลม
+    "\u25a0-\u27bf"                            # รูปทรง สัญลักษณ์ Dingbats
+    "\u2900-\u297f"                            # ลูกศรเสริม
+    "\u2b00-\u2bff"                            # ⭐ ⭕ ฯลฯ
+    "\u3030\u303d\u3297\u3299"
+    "\ufe00-\ufe0f\ufeff"                      # variation selectors / BOM
+    "\uff00-\uffef"                            # อักขระ fullwidth
+    "\U0001f000-\U0001faff"                    # อีโมจิ
+    "\U0001fb00-\U0001fbff"
+    "\U000e0020-\U000e007f"                    # emoji tag sequences
+    "]+"
+)
+
+
 def clean_tts_text(text):
     """ตัดอีโมจิ/อักขระควบคุมที่ไม่ควรอ่านออกเสียง และจำกัดความยาว"""
-    text = re.sub(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200D]", " ", text)
+    text = _TTS_SYMBOLS.sub(" ", text)
+    # ขีดยาว – — ไม่ควรถูกอ่านว่า "dash" ให้กลายเป็นช่องว่างแทน
+    text = text.replace("\u2013", " ").replace("\u2014", " ")
     text = re.sub(r"\s+", " ", text).strip()
     return text[:190]
 
@@ -305,7 +327,7 @@ class Handler(SimpleHTTPRequestHandler):
             if lang not in ("th", "en"):
                 lang = "th"
             if text:
-                speak(text, lang)
+                speak(clean_tts_text(text), lang)
             else:
                 cancel_speech()
             self.send_response(204)

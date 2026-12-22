@@ -1,7 +1,7 @@
 {
   "name": "สวนสนุกเด็กน้อย Kids Fun Garden — เกมการศึกษา 2 ภาษา อายุ 2-3 ขวบ",
   "short_name": "สวนเด็กน้อย",
-  "description": "เกมการศึกษาแสนสนุกสำหรับเด็ก 2-3 ขวบ สองภาษา ไทย/English: สี เสียงสัตว์ นับเลข รูปทรง ผลไม้ จับคู่ ร่างกาย และระบายสี — Educational games in Thai & English: colors, animal sounds, counting, shapes, fruits, matching, body parts, painting",
+  "description": "เกมการศึกษาแสนสนุกสำหรับเด็ก 2-3 ขวบ สองภาษา ไทย/English 16 เกม: สี เสียงสัตว์ นับเลข รูปทรง ผลไม้ จับคู่ ร่างกาย ระบายสี ยานพาหนะ ธรรมชาติ ตรงข้าม อารมณ์ ของใช้ในบ้าน เครื่องดนตรี ตัวอักษร เงาและแยกประเภท — Educational games in Thai & English: colors, animal sounds, counting, shapes, fruits, matching, body parts, painting, vehicles, nature, opposites, feelings, household items, instruments, letters, shadows & sorting",
   "id": "./",
   "start_url": "./",
   "scope": "./",
@@ -19,6 +19,10 @@
   ],
   "shortcuts": [
     { "name": "เสียงสัตว์ • Animal Sounds", "url": "./#animals", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "นับเลข 1-5 • Counting", "url": "./#count", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "นับเลข 1-5 • Counting", "url": "./#count", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "ยานพาหนะ • Vehicles", "url": "./#vehicles", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "เครื่องดนตรี • Instruments", "url": "./#music", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "ตัวอักษร • Letters", "url": "./#letters", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "เงาและแยกประเภท • Shadows", "url": "./#shadow", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

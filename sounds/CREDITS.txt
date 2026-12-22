@@ -1,0 +1,29 @@
+สวนสนุกเด็กน้อย / Kids Fun Garden — แหล่งที่มาและลิขสิทธิ์ไฟล์เสียงเครื่องดนตรี (sounds/)
+==========================================================================================
+
+ไฟล์ .mp3 ทั้งหมดในโฟลเดอร์นี้ใช้เล่นเอฟเฟกต์สั้น ๆ ในเกม "เครื่องดนตรี"
+โดยตัด/ผสมช่วงเสียงและปรับระดับความดังให้เหมาะกับเกม
+
+1) FluidR3_GM SoundFont ( ไฟล์ส่วนใหญ่ในโฟลเดอร์นี้)
+   - ที่มา: https://gleitz.github.io/midi-js-soundfonts/ (FluidR3_GM)
+     สร้างจาก FluidR3_GM.sf2 โดย Frank Wen
+   - สัญญาอนุญาต: Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)
+     https://creativecommons.org/licenses/by-sa/3.0/
+   - ไฟล์ที่ดัดแปลง: <ชื่อเครื่องดนตรี>_<โน้ต>.mp3 (เช่น piano_C4.mp3, violin_A4.mp3,
+     ranat_C5.mp3, gong_C3.mp3, windchime_C6.mp3, khim_C5.mp3, saw_A4.mp3 ฯลฯ)
+     ปรับโดยตัดความยาวให้สั้นลงและปรับระดับเสียงในตัวเล่นเกม
+
+2) maracas.mp3
+   - ที่มา: "Maracas.ogg", Wikimedia Commons
+     https://commons.wikimedia.org/wiki/File:Maracas.ogg
+   - สถานะลิขสิทธิ์: Public domain (สาธารณสมบัติ)
+   - ดัดแปลง: ตัดเป็นเสียงเขย่าสั้น ๆ 4 จังหวะและปรับระดับความดัง
+
+3) ching.mp3
+   - ที่มา: "Finger cymbals.ogg" โดย Why? I Ask, Wikimedia Commons
+     https://commons.wikimedia.org/wiki/File:Finger_cymbals.ogg
+   - สัญญาอนุญาต: Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)
+     https://creativecommons.org/licenses/by-sa/4.0/
+   - ดัดแปลง: ตัดช่วงเสียงฉิ่งสั้นลงและปรับระดับความดัง (ไฟล์ดัดแปลงนี้เผยแพร่ภายใต้ CC BY-SA 4.0 เช่นกัน)
+
+หมายเหตุ: ไฟล์เสียงชุดนี้เป็นส่วนหนึ่งของเกมเพื่อการศึกษาในเครื่องนี้ ไม่ได้ใช้เพื่อการค้า
